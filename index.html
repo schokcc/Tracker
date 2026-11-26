@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>全資產與投資帳本 Pro</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root, [data-theme="light"] {
+      --bg-outer: #e2e8f0;
+      --bg-body: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-surface-2: #f1f5f9;
+      --border: #cbd5e1;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --profit: #059669;
+      --profit-soft: rgba(5, 150, 105, 0.12);
+      --loss: #dc2626;
+      --loss-soft: rgba(220, 38, 38, 0.1);
+      --warning: #d97706;
+      --warning-soft: rgba(217, 119, 6, 0.12);
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --chart-grid: rgba(148, 163, 184, 0.25);
+      --chart-text: #475569;
+      --safe-bottom: env(safe-area-inset-bottom, 16px);
+    }
+
+    [data-theme="dark"] {
+      --bg-outer: #020617;
+      --bg-body: #0b1120;
+      --bg-surface: #1e293b;
+      --bg-surface-2: #0f172a;
+      --border: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.18);
+      --profit: #10b981;
+      --profit-soft: rgba(16, 185, 129, 0.16);
+      --loss: #ef4444;
+      --loss-soft: rgba(239, 68, 68, 0.16);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.16);
+      --shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      --chart-grid: rgba(51, 65, 85, 0.45);
+      --chart-text: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-outer);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--bg-body);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 0 30px rgba(0, 0, 0, 0.15);
+    }
+
+    /* 頂部導航 */
+    .top-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 16px 8px;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-btns {
+      display: flex;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* 主頁籤 */
+    .main-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 0 12px;
+      gap: 8px;
+    }
+
+    .main-tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 10px 4px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .main-tab-btn.active { color: var(--accent); }
+
+    .main-tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 18%;
+      width: 64%;
+      height: 3px;
+      background-color: var(--accent);
+      border-radius: 3px 3px 0 0;
+    }
+
+    /* 子頁籤列 */
+    .sub-tabs-bar {
+      display: flex;
+      gap: 8px;
+      padding: 10px 16px;
+      background-color: var(--bg-body);
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .sub-tabs-bar::-webkit-scrollbar { display: none; }
+
+    .sub-tab-btn {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .sub-tab-btn.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* 內容區 */
+    .content-area {
+      flex: 1;
+      padding: 14px 16px 96px;
+      overflow-y: auto;
+    }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .card-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .hero-balance {
+      font-size: 1.9rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.5px;
+      margin: 2px 0 4px;
+    }
+
+    .kpi-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .mini-kpi {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .mini-kpi-label { font-size: 0.74rem; color: var(--text-muted); margin-bottom: 4px; }
+    .mini-kpi-val { font-size: 1.15rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .mini-kpi-sub { font-size: 0.7rem; color: var(--text-muted); margin-top: 2px; }
+
+    .text-profit { color: var(--profit); }
+    .text-loss { color: var(--loss); }
+    .text-warning { color: var(--warning); }
+    .text-accent { color: var(--accent); }
+
+    .chart-box { position: relative; height: 240px; width: 100%; }
+
+    /* 品種績效表格 */
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+    .mini-table th {
+      text-align: left;
+      color: var(--text-muted);
+      padding: 6px 4px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 600;
+    }
+    .mini-table td {
+      padding: 8px 4px;
+      border-bottom: 1px solid var(--bg-surface-2);
+      font-variant-numeric: tabular-nums;
+    }
+    .mini-table th:last-child, .mini-table td:last-child { text-align: right; }
+
+    /* 戶口卡片 */
+    .account-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+    }
+    .account-card.broker { border-left: 4px solid var(--accent); }
+    .account-card.bank { border-left: 4px solid var(--profit); }
+    .account-card.credit { border-left: 4px solid var(--warning); }
+
+    .acc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .acc-name { font-size: 1rem; font-weight: 700; }
+
+    .acc-tag {
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .tag-broker { background: var(--accent-soft); color: var(--accent); }
+    .tag-bank { background: var(--profit-soft); color: var(--profit); }
+    .tag-credit { background: var(--warning-soft); color: var(--warning); }
+
+    .acc-bal { font-size: 1.45rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    .cc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .cc-metric {
+      background: var(--bg-surface-2);
+      padding: 7px 10px;
+      border-radius: 8px;
+    }
+    .cc-metric span { display: block; font-size: 0.68rem; color: var(--text-muted); }
+    .cc-metric strong { font-size: 0.88rem; font-variant-numeric: tabular-nums; }
+
+    /* 篩選工具列與小計 */
+    .filter-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .filter-bar select, .filter-bar input {
+      padding: 7px 6px;
+      font-size: 0.76rem;
+      border-radius: 8px;
+    }
+
+    .filter-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* 流水列表項 */
+    .list-item {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .list-left { flex: 1; min-width: 0; }
+    .list-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .list-sub { font-size: 0.74rem; color: var(--text-muted); margin-top: 4px; line-height: 1.35; }
+
+    .list-right {
+      text-align: right;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+    .list-amount { font-size: 0.98rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    .action-links { display: flex; gap: 8px; }
+    .action-link {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+    .action-link:hover { color: var(--accent); }
+    .action-link.del:hover { color: var(--loss); }
+
+    .settle-btn {
+      background-color: var(--warning-soft);
+      color: var(--warning);
+      border: 1px solid var(--warning);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .settled-badge {
+      font-size: 0.68rem;
+      color: var(--profit);
+      background: var(--profit-soft);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    /* 懸浮新增按鈕 */
+    .fab-btn {
+      position: fixed;
+      bottom: calc(20px + var(--safe-bottom));
+      right: max(20px, calc(50vw - 220px));
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      color: #ffffff;
+      border: none;
+      font-size: 1.7rem;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.4);
+      cursor: pointer;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Bottom Sheet Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: 50;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .bottom-sheet {
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      border-radius: 20px 20px 0 0;
+      padding: 20px 16px calc(24px + var(--safe-bottom));
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .sheet-title { font-size: 1.05rem; font-weight: 800; }
+    .close-btn {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+
+    .sheet-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--bg-surface-2);
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+    }
+    .sheet-tab {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 8px 2px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .sheet-tab.active { background: var(--accent); color: #ffffff; }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    input, select {
+      width: 100%;
+      background-color: var(--bg-surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--accent); }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--warning-soft);
+      border: 1px solid rgba(217, 119, 6, 0.3);
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--warning);
+    }
+    .checkbox-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--warning);
+    }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .submit-btn {
+      width: 100%;
+      background-color: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-top: 4px;
+      cursor: pointer;
+    }
+    .btn-danger { background-color: var(--loss); }
+    .btn-secondary { background-color: var(--bg-surface-2); color: var(--text-main); border: 1px solid var(--border); }
+
+    .hidden { display: none !important; }
+    .empty-state { text-align: center; padding: 32px 16px; color: var(--text-muted); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 頂部固定導航 -->
+    <header class="top-header">
+      <div class="brand-bar">
+        <div class="brand-title">📊 資產與投資帳本</div>
+        <div class="header-btns">
+          <button class="icon-btn" id="theme-toggle-btn" onclick="toggleTheme()">🌙 深色</button>
+          <button class="icon-btn" onclick="openModal('backup')">備份/匯入</button>
+          <button class="icon-btn" onclick="loadSampleData()">示範</button>
+        </div>
+      </div>
+
+      <!-- 主頁籤 -->
+      <nav class="main-tabs">
+        <button class="main-tab-btn active" data-main="report" onclick="switchMainTab('report')">報告</button>
+        <button class="main-tab-btn" data-main="accounts" onclick="switchMainTab('accounts')">戶口</button>
+        <button class="main-tab-btn" data-main="records" onclick="switchMainTab('records')">紀錄</button>
+      </nav>
+
+      <!-- 動態子頁籤容器 -->
+      <div class="sub-tabs-bar" id="sub-tabs-container"></div>
+    </header>
+
+    <!-- 主內容區 -->
+    <main class="content-area">
+      <!-- ==================== 1. 報告主頁籤 ==================== -->
+      <div id="view-report">
+        <!-- 子頁籤 1-1：總覽與淨資產 -->
+        <div id="sub-report-overview" class="sub-view">
+          <div class="card">
+            <div class="card-title">
+              <span>已入賬總淨資產 (Net Worth)</span>
+              <span id="ov-roi-badge" class="acc-tag tag-broker">投資ROI 0.0%</span>
+            </div>
+            <div class="hero-balance" id="ov-networth">$0.00</div>
+            <div id="ov-projected-nw" style="font-size:0.75rem; color:var(--warning); font-weight:600; margin-bottom:6px;" class="hidden"></div>
+            <div style="font-size:0.76rem; color:var(--text-muted); display:grid; grid-template-columns:1fr 1fr; gap:4px; padding-top:8px; border-top:1px solid var(--border);">
+              <span id="ov-bank-sum">銀行現金: $0.00</span>
+              <span id="ov-broker-sum">券商資金: $0.00</span>
+              <span id="ov-cc-debt" class="text-loss">信用卡欠款: -$0.00</span>
+              <span id="ov-cc-transit" class="text-warning">在途退款: $0.00</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title"><span>📈 淨資產走勢曲線 (Net Worth Curve)</span></div>
+            <p style="font-size:0.72rem; color:var(--text-muted); margin-bottom:10px;">
+              公式：銀行現金 ＋ 券商資金 － 信用卡實際欠款（無欠款時不計入信用額度）。
+            </p>
+            <div class="chart-box" style="height:210px;">
+              <canvas id="netWorthCurveChart"></canvas>
+            </div>
+          </div>
+
+          <div class="kpi-grid-2">
+            <div class="mini-kpi">
+              <div class="mini-kpi-label">投資累計純利潤</div>
+              <div class="mini-kpi-val" id="ov-net-pnl">$0.00</div>
+              <div class="mini-kpi-sub" id="ov-fees">手續費: $0.00</div>
+            </div>
+            <div class="mini-kpi">
+              <div class="mini-kpi-label">交易勝率 (Win Rate)</div>
+              <div class="mini-kpi-val" id="ov-win-rate">0.0%</div>
+              <div class="mini-kpi-sub" id="ov-wl-count">0 勝 / 0 負</div>
+            </div>
+            <div class="mini-kpi">
+              <div class="mini-kpi-label">盈虧比 (Profit Factor)</div>
+              <div class="mini-kpi-val" id="ov-pf">0.00</div>
+              <div class="mini-kpi-sub" id="ov-avg-wl">均賺 $0 / 均賠 $0</div>
+            </div>
+            <div class="mini-kpi">
+              <div class="mini-kpi-label">最大回撤 (Max DD)</div>
+              <div class="mini-kpi-val text-loss" id="ov-mdd">$0.00</div>
+              <div class="mini-kpi-sub">基於純利潤曲線</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 子頁籤 1-2：總資金與洗費 -->
+        <div id="sub-report-equity" class="sub-view hidden">
+          <div class="card">
+            <div class="card-title"><span>💼 券商交易戶口總資金線</span></div>
+            <p style="font-size:0.74rem; color:var(--text-muted); margin-bottom:10px;">
+              反映所有券商戶口的實際可用資金變化（含出入金與交易損益）。
+            </p>
+            <div class="chart-box" style="height:250px;">
+              <canvas id="brokerEquityChart"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title"><span>🍩 日常洗費類別分佈</span></div>
+            <div class="chart-box" style="height:220px;">
+              <canvas id="expensePieChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- 子頁籤 1-3：純利潤線 -->
+        <div id="sub-report-pnl" class="sub-view hidden">
+          <div class="card">
+            <div class="card-title"><span>💹 交易累計純利潤線 (排除出入金)</span></div>
+            <div class="chart-box" style="height:240px;">
+              <canvas id="purePnlChart"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title"><span>📊 每日交易淨盈虧柱狀圖</span></div>
+            <div class="chart-box" style="height:210px;">
+              <canvas id="dailyBarChart"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title"><span>🏆 各交易品種績效統計</span></div>
+            <table class="mini-table">
+              <thead>
+                <tr>
+                  <th>品種</th>
+                  <th>筆數</th>
+                  <th>勝率</th>
+                  <th>累計淨盈虧</th>
+                </tr>
+              </thead>
+              <tbody id="symbol-stats-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== 2. 戶口主頁籤 ==================== -->
+      <div id="view-accounts" class="hidden">
+        <div id="sub-accounts-all" class="sub-view">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <span style="font-size:0.82rem; color:var(--text-muted);">銀行、券商與信用卡即時狀態</span>
+            <button class="icon-btn" style="background:var(--accent); border-color:var(--accent); color:#fff;" onclick="openModal('account')">＋ 新增戶口</button>
+          </div>
+          <div id="accounts-all-container"></div>
+        </div>
+
+        <div id="sub-accounts-credit" class="sub-view hidden">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <span style="font-size:0.82rem; color:var(--text-muted);">信用額、In-Transit 退款與未來結餘</span>
+            <button class="icon-btn" style="background:var(--accent); border-color:var(--accent); color:#fff;" onclick="openModal('account')">＋ 新增信用卡</button>
+          </div>
+          <div id="accounts-credit-container"></div>
+        </div>
+      </div>
+
+      <!-- ==================== 3. 紀錄主頁籤 ==================== -->
+      <div id="view-records" class="hidden">
+        <div class="filter-bar">
+          <input type="month" id="filter-month" onchange="renderRecordsSections()" title="篩選月份" />
+          <select id="filter-category" onchange="renderRecordsSections()">
+            <option value="ALL">全部種類</option>
+            <option value="投資損益">投資損益</option>
+            <option value="出入金/轉帳">出入金/轉帳</option>
+            <option value="餐飲美食">餐飲美食</option>
+            <option value="交通出行">交通出行</option>
+            <option value="購物消費">購物消費</option>
+            <option value="生活雜費">生活雜費</option>
+            <option value="其他收支">其他收支</option>
+          </select>
+          <select id="filter-status" onchange="renderRecordsSections()">
+            <option value="ALL">全部狀態</option>
+            <option value="SETTLED">已入賬</option>
+            <option value="IN_TRANSIT">處理中 (In-Transit)</option>
+          </select>
+        </div>
+
+        <div class="filter-summary">
+          <span id="filter-summary-text">共 0 筆紀錄 · 淨額 $0.00</span>
+          <button class="action-link" style="color:var(--accent); font-weight:700;" onclick="resetFilters()">重置篩選</button>
+        </div>
+
+        <div id="sub-records-bank" class="sub-view">
+          <div id="list-bank-records"></div>
+        </div>
+
+        <div id="sub-records-broker" class="sub-view hidden">
+          <div id="list-broker-records"></div>
+        </div>
+
+        <div id="sub-records-credit" class="sub-view hidden">
+          <div id="list-credit-records"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- 懸浮快速記帳按鈕 -->
+    <button class="fab-btn" onclick="openModal('trade')" title="新增紀錄">＋</button>
+
+    <!-- 底部彈出面板 -->
+    <div class="modal-backdrop" id="modal-backdrop" onclick="closeModalOnBackdrop(event)">
+      <div class="bottom-sheet">
+        <div class="sheet-header">
+          <div class="sheet-title" id="modal-title">記帳與系統管理</div>
+          <button class="close-btn" onclick="closeModal()">✕</button>
+        </div>
+
+        <div class="sheet-tabs" id="modal-sheet-tabs">
+          <button class="sheet-tab active" data-sheet="trade" onclick="switchSheetTab('trade')">投資損益</button>
+          <button class="sheet-tab" data-sheet="cash" onclick="switchSheetTab('cash')">收支/互轉</button>
+          <button class="sheet-tab" data-sheet="account" onclick="switchSheetTab('account')">新增戶口</button>
+          <button class="sheet-tab" data-sheet="backup" onclick="switchSheetTab('backup')">備份/匯入</button>
+        </div>
+
+        <!-- 1. 投資損益表單 -->
+        <form id="form-trade" onsubmit="submitTrade(event)">
+          <div class="row-2">
+            <div class="form-group">
+              <label>日期</label>
+              <input type="date" id="in-trade-date" required />
+            </div>
+            <div class="form-group">
+              <label>所屬券商戶口</label>
+              <select id="in-trade-acc" required></select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>交易品種 / 股票代號</label>
+            <input type="text" id="in-trade-symbol" placeholder="例如：XAUUSD / HK50F / NVDA" required />
+          </div>
+          <div class="row-2">
+            <div class="form-group">
+              <label>毛盈虧 (虧損輸入負數)</label>
+              <input type="number" step="0.01" id="in-trade-gross" placeholder="如 450 或 -120" required />
+            </div>
+            <div class="form-group">
+              <label>手續費 / 隔夜息</label>
+              <input type="number" step="0.01" min="0" id="in-trade-fee" value="0" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>交易筆記</label>
+            <input type="text" id="in-trade-note" placeholder="策略覆盤或備註..." />
+          </div>
+          <button type="submit" class="submit-btn" id="btn-submit-trade">儲存投資紀錄</button>
+        </form>
+
+        <!-- 2. 收支 / 互轉表單 -->
+        <form id="form-cash" class="hidden" onsubmit="submitCash(event)">
+          <div class="row-2">
+            <div class="form-group">
+              <label>日期</label>
+              <input type="date" id="in-cash-date" required />
+            </div>
+            <div class="form-group">
+              <label>資金動作類型</label>
+              <select id="in-cash-mode" onchange="updateCashFormUI()" required>
+                <option value="expense">日常支出 / 刷卡消費</option>
+                <option value="transfer">戶口互轉 (銀行↔券商 / 退回信用卡)</option>
+                <option value="income">外部收入 / 入金</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row-2">
+            <div class="form-group">
+              <label>消費 / 紀錄種類</label>
+              <select id="in-cash-category" required>
+                <option value="餐飲美食">餐飲美食</option>
+                <option value="交通出行">交通出行</option>
+                <option value="購物消費">購物消費</option>
+                <option value="生活雜費">生活雜費</option>
+                <option value="出入金/轉帳">出入金/轉帳</option>
+                <option value="其他收支">其他收支</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>金額 (輸入正數)</label>
+              <input type="number" step="0.01" min="0.01" id="in-cash-amount" placeholder="例如：350" required />
+            </div>
+          </div>
+
+          <div class="form-group" id="group-from-acc">
+            <label id="label-from-acc">付款 / 刷卡戶口</label>
+            <select id="in-cash-from" onchange="checkCreditTransitHint()"></select>
+          </div>
+
+          <div class="form-group hidden" id="group-to-acc">
+            <label id="label-to-acc">轉入 / 退款目標戶口</label>
+            <select id="in-cash-to" onchange="checkCreditTransitHint()"></select>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" id="in-cash-transit" />
+            <span>標記為「處理中 (In-Transit)」（需 1–2 日才正式入賬扣減信用卡欠款）</span>
+          </label>
+
+          <div class="form-group">
+            <label>備註說明</label>
+            <input type="text" id="in-cash-note" placeholder="例如：券商利潤退款至信用卡 / 午餐" />
+          </div>
+          <button type="submit" class="submit-btn" id="btn-submit-cash">儲存紀錄</button>
+        </form>
+
+        <!-- 3. 新增 / 編輯戶口表單 -->
+        <form id="form-account" class="hidden" onsubmit="submitAccount(event)">
+          <div class="form-group">
+            <label>戶口名稱</label>
+            <input type="text" id="in-acc-name" placeholder="例如：匯豐銀行 / FTMO / 渣打信用卡" required />
+          </div>
+          <div class="row-2">
+            <div class="form-group">
+              <label>戶口類型</label>
+              <select id="in-acc-type" onchange="toggleCreditFields()" required>
+                <option value="bank">銀行戶口</option>
+                <option value="broker">交易券商</option>
+                <option value="credit">信用卡</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label id="label-acc-init">初始可用餘額</label>
+              <input type="number" step="0.01" id="in-acc-init" value="0" required />
+            </div>
+          </div>
+          <div class="form-group hidden" id="group-credit-limit">
+            <label>信用卡總信用額度 (Credit Limit)</label>
+            <input type="number" step="0.01" min="0" id="in-acc-limit" value="50000" />
+          </div>
+          <button type="submit" class="submit-btn" id="btn-submit-acc">建立戶口</button>
+        </form>
+
+        <!-- 4. 備份與匯入面板 -->
+        <div id="form-backup" class="hidden">
+          <div class="card" style="box-shadow:none; margin-bottom:10px;">
+            <div class="card-title"><span>📤 匯出備份檔案</span></div>
+            <div class="row-2">
+              <button type="button" class="submit-btn" style="font-size:0.84rem;" onclick="exportJSON()">下載 JSON 備份</button>
+              <button type="button" class="submit-btn btn-secondary" style="font-size:0.84rem;" onclick="exportCSV()">匯出 Excel CSV</button>
+            </div>
+          </div>
+
+          <div class="card" style="box-shadow:none; margin-bottom:10px;">
+            <div class="card-title"><span>📥 從 JSON 備份檔還原</span></div>
+            <input type="file" id="import-file-input" accept=".json,application/json" onchange="importJSON(event)" style="padding:8px;" />
+          </div>
+
+          <button type="button" class="submit-btn btn-danger" style="font-size:0.85rem; padding:10px;" onclick="clearAllData()">🗑️ 清空全部資料</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'asset_tracker_pro_v3';
+    const THEME_KEY = 'asset_tracker_theme_v3';
+
+    const SUB_TABS = {
+      report: [
+        { id: 'overview', label: '總覽與淨資產' },
+        { id: 'equity', label: '總資金與洗費' },
+        { id: 'pnl', label: '純利潤線' }
+      ],
+      accounts: [
+        { id: 'all', label: '全部戶口' },
+        { id: 'credit', label: '信用卡額度明細' }
+      ],
+      records: [
+        { id: 'bank', label: '銀行紀錄' },
+        { id: 'broker', label: '券商紀錄' },
+        { id: 'credit', label: '信用卡紀錄' }
+      ]
+    };
+
+    let currentMainTab = 'report';
+    let currentSubTab = { report: 'overview', accounts: 'all', records: 'bank' };
+
+    let editingTradeId = null;
+    let editingCashId = null;
+    let editingAccountId = null;
+
+    let state = { accounts: [], trades: [], cashFlows: [] };
+    let charts = {};
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applyTheme(localStorage.getItem(THEME_KEY) || 'light');
+
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('in-trade-date').value = today;
+      document.getElementById('in-cash-date').value = today;
+
+      loadState();
+      if (state.accounts.length === 0) {
+        state.accounts = [
+          { id: 'acc_bank_1', name: '主力儲蓄銀行', type: 'bank', initialBalance: 50000, creditLimit: 0 },
+          { id: 'acc_broker_1', name: '交易券商戶口', type: 'broker', initialBalance: 0, creditLimit: 0 },
+          { id: 'acc_cc_1', name: '常用信用卡', type: 'credit', initialBalance: 0, creditLimit: 50000 }
+        ];
+        saveState();
+      }
+
+      renderSubTabs();
+      applySubTabVisibility();
+      refreshAll();
+    });
+
+    function toggleTheme() {
+      const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      applyTheme(next);
+      localStorage.setItem(THEME_KEY, next);
+      renderCharts();
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      const btn = document.getElementById('theme-toggle-btn');
+      if (btn) btn.textContent = theme === 'light' ? '🌙 深色' : '☀️ 淺色';
+    }
+
+    function loadState() {
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('asset_tracker_pro_v2');
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.accounts)) state = parsed;
+        } catch (e) {}
+      }
+    }
+
+    function saveState() {
+      state.trades.sort((a, b) => a.date.localeCompare(b.date) || a.id - b.id);
+      state.cashFlows.sort((a, b) => a.date.localeCompare(b.date) || a.id - b.id);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    // 主頁籤切換
+    function switchMainTab(mainId) {
+      currentMainTab = mainId;
+      document.querySelectorAll('.main-tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.main === mainId);
+      });
+
+      document.getElementById('view-report').classList.toggle('hidden', mainId !== 'report');
+      document.getElementById('view-accounts').classList.toggle('hidden', mainId !== 'accounts');
+      document.getElementById('view-records').classList.toggle('hidden', mainId !== 'records');
+
+      renderSubTabs();
+      applySubTabVisibility();
+      if (mainId === 'records') renderRecordsSections();
+    }
+
+    // 渲染子頁籤按鈕
+    function renderSubTabs() {
+      const container = document.getElementById('sub-tabs-container');
+      const list = SUB_TABS[currentMainTab];
+      const activeSub = currentSubTab[currentMainTab];
+
+      container.innerHTML = list.map(item => `
+        <button class="sub-tab-btn ${item.id === activeSub ? 'active' : ''}"
+                onclick="switchSubTab('${item.id}')">${item.label}</button>
+      `).join('');
+    }
+
+    function switchSubTab(subId) {
+      currentSubTab[currentMainTab] = subId;
+      renderSubTabs();
+      applySubTabVisibility();
+      if (currentMainTab === 'records') renderRecordsSections();
+    }
+
+    // 修復後：僅針對 .sub-view 切換顯示，絕不誤隱藏 #sub-tabs-container
+    function applySubTabVisibility() {
+      document.querySelectorAll('.sub-view').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById(`sub-${currentMainTab}-${currentSubTab[currentMainTab]}`);
+      if (target) target.classList.remove('hidden');
+
+      if (currentMainTab === 'report') {
+        requestAnimationFrame(() => renderCharts());
+      }
+    }
+
+    // Modal 控制
+    function openModal(sheet = 'trade', isEdit = false) {
+      if (!isEdit) {
+        editingTradeId = null;
+        editingCashId = null;
+        editingAccountId = null;
+        resetFormsToDefault();
+      }
+      populateAccountDropdowns();
+      switchSheetTab(sheet);
+      document.getElementById('modal-backdrop').classList.add('open');
+    }
+
+    function resetFormsToDefault() {
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('modal-title').textContent = '記帳與系統管理';
+      document.getElementById('btn-submit-trade').textContent = '儲存投資紀錄';
+      document.getElementById('btn-submit-cash').textContent = '儲存紀錄';
+      document.getElementById('btn-submit-acc').textContent = '建立戶口';
+
+      document.getElementById('in-trade-date').value = today;
+      document.getElementById('in-trade-symbol').value = '';
+      document.getElementById('in-trade-gross').value = '';
+      document.getElementById('in-trade-fee').value = '0';
+      document.getElementById('in-trade-note').value = '';
+
+      document.getElementById('in-cash-date').value = today;
+      document.getElementById('in-cash-mode').value = 'expense';
+      document.getElementById('in-cash-amount').value = '';
+      document.getElementById('in-cash-note').value = '';
+      document.getElementById('in-cash-transit').checked = false;
+
+      document.getElementById('in-acc-name').value = '';
+      document.getElementById('in-acc-type').value = 'bank';
+      document.getElementById('in-acc-init').value = '0';
+      document.getElementById('in-acc-limit').value = '50000';
+      toggleCreditFields();
+    }
+
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.remove('open');
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'modal-backdrop') closeModal();
+    }
+
+    function switchSheetTab(sheet) {
+      document.querySelectorAll('.sheet-tab').forEach(b => {
+        b.classList.toggle('active', b.dataset.sheet === sheet);
+      });
+      ['trade', 'cash', 'account', 'backup'].forEach(id => {
+        document.getElementById(`form-${id}`).classList.toggle('hidden', id !== sheet);
+      });
+    }
+
+    function updateCashFormUI(skipAutoTransit = false) {
+      const mode = document.getElementById('in-cash-mode').value;
+      const gFrom = document.getElementById('group-from-acc');
+      const gTo = document.getElementById('group-to-acc');
+      const catSelect = document.getElementById('in-cash-category');
+
+      if (mode === 'expense') {
+        gFrom.classList.remove('hidden');
+        gTo.classList.add('hidden');
+        document.getElementById('label-from-acc').textContent = '付款 / 刷卡戶口';
+        if (!skipAutoTransit && catSelect.value === '出入金/轉帳') catSelect.value = '餐飲美食';
+      } else if (mode === 'transfer') {
+        gFrom.classList.remove('hidden');
+        gTo.classList.remove('hidden');
+        document.getElementById('label-from-acc').textContent = '轉出戶口 (如：券商或銀行)';
+        document.getElementById('label-to-acc').textContent = '轉入戶口 (如：信用卡退款或券商)';
+        if (!skipAutoTransit) catSelect.value = '出入金/轉帳';
+      } else {
+        gFrom.classList.add('hidden');
+        gTo.classList.remove('hidden');
+        document.getElementById('label-to-acc').textContent = '存入目標戶口';
+        if (!skipAutoTransit) catSelect.value = '出入金/轉帳';
+      }
+      if (!skipAutoTransit) checkCreditTransitHint();
+    }
+
+    function checkCreditTransitHint() {
+      const mode = document.getElementById('in-cash-mode').value;
+      const toId = document.getElementById('in-cash-to').value;
+      const toAcc = state.accounts.find(a => a.id === toId);
+      document.getElementById('in-cash-transit').checked = Boolean((mode === 'transfer' || mode === 'income') && toAcc && toAcc.type === 'credit');
+    }
+
+    function toggleCreditFields() {
+      const type = document.getElementById('in-acc-type').value;
+      const groupLimit = document.getElementById('group-credit-limit');
+      const labelInit = document.getElementById('label-acc-init');
+      if (type === 'credit') {
+        groupLimit.classList.remove('hidden');
+        labelInit.textContent = '初始未還欠款 (填正數如 2000，無欠款填 0)';
+      } else {
+        groupLimit.classList.add('hidden');
+        labelInit.textContent = '初始可用餘額';
+      }
+    }
+
+    function populateAccountDropdowns() {
+      const brokers = state.accounts.filter(a => a.type === 'broker');
+      const targetBrokers = brokers.length > 0 ? brokers : state.accounts;
+      document.getElementById('in-trade-acc').innerHTML = targetBrokers.map(a => `<option value="${a.id}">${a.name}</option>`).join('');
+
+      const allOpts = state.accounts.map(a => {
+        const tag = a.type === 'bank' ? '[銀行]' : (a.type === 'broker' ? '[券商]' : '[信用卡]');
+        return `<option value="${a.id}">${tag} ${a.name}</option>`;
+      }).join('');
+
+      document.getElementById('in-cash-from').innerHTML = allOpts;
+      document.getElementById('in-cash-to').innerHTML = allOpts;
+      if (state.accounts.length > 1 && !editingCashId) {
+        document.getElementById('in-cash-to').selectedIndex = 1;
+      }
+      if (!editingCashId) updateCashFormUI();
+    }
+
+    // 編輯觸發函式
+    function editTrade(id) {
+      const t = state.trades.find(x => x.id === id);
+      if (!t) return;
+      editingTradeId = id;
+      openModal('trade', true);
+      document.getElementById('modal-title').textContent = '編輯投資紀錄';
+      document.getElementById('btn-submit-trade').textContent = '更新投資紀錄';
+      document.getElementById('in-trade-date').value = t.date;
+      document.getElementById('in-trade-acc').value = t.accountId;
+      document.getElementById('in-trade-symbol').value = t.symbol;
+      document.getElementById('in-trade-gross').value = t.gross;
+      document.getElementById('in-trade-fee').value = t.fee;
+      document.getElementById('in-trade-note').value = t.note || '';
+    }
+
+    function editCashFlow(id) {
+      const cf = state.cashFlows.find(x => x.id === id);
+      if (!cf) return;
+      editingCashId = id;
+      openModal('cash', true);
+      document.getElementById('modal-title').textContent = '編輯收支 / 轉帳紀錄';
+      document.getElementById('btn-submit-cash').textContent = '更新紀錄';
+      document.getElementById('in-cash-date').value = cf.date;
+      document.getElementById('in-cash-mode').value = cf.mode;
+      updateCashFormUI(true);
+      document.getElementById('in-cash-category').value = cf.category;
+      document.getElementById('in-cash-amount').value = cf.amount;
+      if (cf.fromAccId) document.getElementById('in-cash-from').value = cf.fromAccId;
+      if (cf.toAccId) document.getElementById('in-cash-to').value = cf.toAccId;
+      document.getElementById('in-cash-transit').checked = cf.status === 'IN_TRANSIT';
+      document.getElementById('in-cash-note').value = cf.note || '';
+    }
+
+    function editAccount(id) {
+      const acc = state.accounts.find(x => x.id === id);
+      if (!acc) return;
+      editingAccountId = id;
+      openModal('account', true);
+      document.getElementById('modal-title').textContent = '編輯戶口資料';
+      document.getElementById('btn-submit-acc').textContent = '更新戶口';
+      document.getElementById('in-acc-name').value = acc.name;
+      document.getElementById('in-acc-type').value = acc.type;
+      toggleCreditFields();
+      document.getElementById('in-acc-init').value = acc.type === 'credit' ? Math.abs(acc.initialBalance) : acc.initialBalance;
+      document.getElementById('in-acc-limit').value = acc.creditLimit || 50000;
+    }
+
+    // 提交表單
+    function submitTrade(e) {
+      e.preventDefault();
+      const payload = {
+        id: editingTradeId || Date.now(),
+        date: document.getElementById('in-trade-date').value,
+        accountId: document.getElementById('in-trade-acc').value,
+        symbol: document.getElementById('in-trade-symbol').value.trim().toUpperCase(),
+        gross: parseFloat(document.getElementById('in-trade-gross').value) || 0,
+        fee: Math.abs(parseFloat(document.getElementById('in-trade-fee').value) || 0),
+        note: document.getElementById('in-trade-note').value.trim()
+      };
+      payload.net = Number((payload.gross - payload.fee).toFixed(2));
+
+      if (editingTradeId) {
+        const idx = state.trades.findIndex(x => x.id === editingTradeId);
+        if (idx !== -1) state.trades[idx] = payload;
+      } else {
+        state.trades.push(payload);
+      }
+
+      saveState();
+      closeModal();
+      refreshAll();
+    }
+
+    function submitCash(e) {
+      e.preventDefault();
+      const mode = document.getElementById('in-cash-mode').value;
+      const fromAccId = mode === 'income' ? null : document.getElementById('in-cash-from').value;
+      const toAccId = mode === 'expense' ? null : document.getElementById('in-cash-to').value;
+
+      if (mode === 'transfer' && fromAccId === toAccId) {
+        alert('轉出與轉入戶口不能相同！');
+        return;
+      }
+
+      const payload = {
+        id: editingCashId || Date.now(),
+        date: document.getElementById('in-cash-date').value,
+        mode,
+        category: document.getElementById('in-cash-category').value,
+        amount: Math.abs(parseFloat(document.getElementById('in-cash-amount').value) || 0),
+        fromAccId,
+        toAccId,
+        status: document.getElementById('in-cash-transit').checked ? 'IN_TRANSIT' : 'SETTLED',
+        note: document.getElementById('in-cash-note').value.trim()
+      };
+
+      if (editingCashId) {
+        const idx = state.cashFlows.findIndex(x => x.id === editingCashId);
+        if (idx !== -1) state.cashFlows[idx] = payload;
+      } else {
+        state.cashFlows.push(payload);
+      }
+
+      saveState();
+      closeModal();
+      refreshAll();
+    }
+
+    function submitAccount(e) {
+      e.preventDefault();
+      const type = document.getElementById('in-acc-type').value;
+      const rawInit = parseFloat(document.getElementById('in-acc-init').value) || 0;
+      const payload = {
+        id: editingAccountId || ('acc_' + Date.now()),
+        name: document.getElementById('in-acc-name').value.trim(),
+        type,
+        initialBalance: type === 'credit' ? -Math.abs(rawInit) : rawInit,
+        creditLimit: type === 'credit' ? Math.abs(parseFloat(document.getElementById('in-acc-limit').value) || 0) : 0
+      };
+
+      if (editingAccountId) {
+        const idx = state.accounts.findIndex(x => x.id === editingAccountId);
+        if (idx !== -1) state.accounts[idx] = payload;
+      } else {
+        state.accounts.push(payload);
+      }
+
+      saveState();
+      closeModal();
+      refreshAll();
+    }
+
+    function confirmSettled(flowId) {
+      const item = state.cashFlows.find(c => c.id === flowId);
+      if (!item) return;
+      item.status = 'SETTLED';
+      saveState();
+      refreshAll();
+    }
+
+    function deleteTrade(id) {
+      if (!confirm('確定刪除此筆投資紀錄？')) return;
+      state.trades = state.trades.filter(t => t.id !== id);
+      saveState();
+      refreshAll();
+    }
+
+    function deleteCashFlow(id) {
+      if (!confirm('確定刪除此筆收支/轉帳紀錄？')) return;
+      state.cashFlows = state.cashFlows.filter(c => c.id !== id);
+      saveState();
+      refreshAll();
+    }
+
+    function deleteAccount(id) {
+      if (!confirm('確定刪除此戶口？（相關歷史紀錄將顯示為未知戶口）')) return;
+      state.accounts = state.accounts.filter(a => a.id !== id);
+      saveState();
+      refreshAll();
+    }
+
+    function resetFilters() {
+      document.getElementById('filter-month').value = '';
+      document.getElementById('filter-category').value = 'ALL';
+      document.getElementById('filter-status').value = 'ALL';
+      renderRecordsSections();
+    }
+
+    function fmt(num) {
+      const sign = num < 0 ? '-' : '';
+      return `${sign}$${Math.abs(num).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    function getAcc(id) {
+      return state.accounts.find(a => a.id === id);
+    }
+
+    // 核心帳務計算
+    function computeAccountStats() {
+      const stats = {};
+      state.accounts.forEach(a => {
+        stats[a.id] = { account: a, settledBalance: Number(a.initialBalance) || 0, inTransitIn: 0 };
+      });
+
+      state.cashFlows.forEach(cf => {
+        const isSettled = cf.status !== 'IN_TRANSIT';
+        if (cf.fromAccId && stats[cf.fromAccId]) {
+          stats[cf.fromAccId].settledBalance -= cf.amount;
+        }
+        if (cf.toAccId && stats[cf.toAccId]) {
+          if (isSettled) stats[cf.toAccId].settledBalance += cf.amount;
+          else stats[cf.toAccId].inTransitIn += cf.amount;
+        }
+      });
+
+      state.trades.forEach(t => {
+        if (t.accountId && stats[t.accountId]) {
+          stats[t.accountId].settledBalance += t.net;
+        }
+      });
+
+      return stats;
+    }
+
+    function refreshAll() {
+      const statsMap = computeAccountStats();
+
+      let bankCashTotal = 0, brokerEquityTotal = 0, totalCreditDebt = 0, totalInTransit = 0;
+
+      state.accounts.forEach(a => {
+        const st = statsMap[a.id];
+        totalInTransit += st.inTransitIn;
+        if (a.type === 'bank') bankCashTotal += st.settledBalance;
+        else if (a.type === 'broker') brokerEquityTotal += st.settledBalance;
+        else if (a.type === 'credit') {
+          if (st.settledBalance < 0) totalCreditDebt += Math.abs(st.settledBalance);
+        }
+      });
+
+      const netWorth = bankCashTotal + brokerEquityTotal - totalCreditDebt;
+      const projectedNetWorth = netWorth + totalInTransit;
+
+      // 交易績效計算
+      let netPnl = 0, totalFees = 0, winCount = 0, lossCount = 0, grossWin = 0, grossLoss = 0;
+      let runPnl = 0, peakPnl = 0, maxDD = 0;
+      const symbolMap = {};
+
+      state.trades.forEach(t => {
+        netPnl += t.net;
+        totalFees += t.fee;
+        if (!symbolMap[t.symbol]) symbolMap[t.symbol] = { count: 0, wins: 0, net: 0 };
+        symbolMap[t.symbol].count++;
+        symbolMap[t.symbol].net += t.net;
+
+        if (t.net > 0) {
+          winCount++;
+          grossWin += t.net;
+          symbolMap[t.symbol].wins++;
+        } else if (t.net < 0) {
+          lossCount++;
+          grossLoss += Math.abs(t.net);
+        }
+
+        runPnl += t.net;
+        if (runPnl > peakPnl) peakPnl = runPnl;
+        const dd = peakPnl - runPnl;
+        if (dd > maxDD) maxDD = dd;
+      });
+
+      const totalTrades = winCount + lossCount;
+      const winRate = totalTrades > 0 ? (winCount / totalTrades) * 100 : 0;
+      const pf = grossLoss > 0 ? (grossWin / grossLoss) : (grossWin > 0 ? Infinity : 0);
+      const avgWin = winCount > 0 ? grossWin / winCount : 0;
+      const avgLoss = lossCount > 0 ? grossLoss / lossCount : 0;
+
+      const brokerIds = new Set(state.accounts.filter(a => a.type === 'broker').map(a => a.id));
+      let brokerPrincipal = state.accounts.filter(a => a.type === 'broker').reduce((s, a) => s + a.initialBalance, 0);
+      state.cashFlows.forEach(cf => {
+        if (cf.toAccId && brokerIds.has(cf.toAccId)) brokerPrincipal += cf.amount;
+        if (cf.fromAccId && brokerIds.has(cf.fromAccId)) brokerPrincipal -= cf.amount;
+      });
+      const roi = brokerPrincipal > 0 ? (netPnl / brokerPrincipal) * 100 : 0;
+
+      // 更新總覽 UI
+      document.getElementById('ov-networth').textContent = fmt(netWorth);
+      const projEl = document.getElementById('ov-projected-nw');
+      if (totalInTransit > 0) {
+        projEl.textContent = `⏳ 含在途退款預計淨資產：${fmt(projectedNetWorth)}`;
+        projEl.classList.remove('hidden');
+      } else {
+        projEl.classList.add('hidden');
+      }
+
+      document.getElementById('ov-roi-badge').textContent = `投資ROI ${roi.toFixed(1)}%`;
+      document.getElementById('ov-bank-sum').textContent = `銀行現金: ${fmt(bankCashTotal)}`;
+      document.getElementById('ov-broker-sum').textContent = `券商資金: ${fmt(brokerEquityTotal)}`;
+      document.getElementById('ov-cc-debt').textContent = `信用卡欠款: -${fmt(totalCreditDebt)}`;
+      document.getElementById('ov-cc-transit').textContent = `在途退款: ${fmt(totalInTransit)}`;
+
+      const pnlEl = document.getElementById('ov-net-pnl');
+      pnlEl.textContent = (netPnl > 0 ? '+' : '') + fmt(netPnl);
+      pnlEl.className = 'mini-kpi-val ' + (netPnl >= 0 ? 'text-profit' : 'text-loss');
+      document.getElementById('ov-fees').textContent = `手續費: ${fmt(totalFees)}`;
+
+      document.getElementById('ov-win-rate').textContent = `${winRate.toFixed(1)}%`;
+      document.getElementById('ov-wl-count').textContent = `${winCount} 勝 / ${lossCount} 負`;
+
+      document.getElementById('ov-pf').textContent = pf === Infinity ? '∞' : pf.toFixed(2);
+      document.getElementById('ov-avg-wl').textContent = `均賺 ${fmt(avgWin)} / 均賠 ${fmt(avgLoss)}`;
+      document.getElementById('ov-mdd').textContent = `-${fmt(maxDD)}`;
+
+      // 更新品種績效表
+      const symBody = document.getElementById('symbol-stats-body');
+      const symEntries = Object.entries(symbolMap).sort((a, b) => b[1].net - a[1].net);
+      symBody.innerHTML = symEntries.length > 0
+        ? symEntries.map(([sym, d]) => `
+            <tr>
+              <td><strong>${sym}</strong></td>
+              <td>${d.count}</td>
+              <td>${((d.wins / d.count) * 100).toFixed(0)}%</td>
+              <td class="${d.net >= 0 ? 'text-profit' : 'text-loss'}"><strong>${d.net >= 0 ? '+' : ''}${fmt(d.net)}</strong></td>
+            </tr>
+          `).join('')
+        : `<tr><td colspan="4" style="text-align:center; color:var(--text-muted); padding:14px;">尚無交易紀錄</td></tr>`;
+
+      renderAccountCards(statsMap);
+      renderRecordsSections();
+      if (currentMainTab === 'report') requestAnimationFrame(() => renderCharts());
+    }
+
+    function renderAccountCards(statsMap) {
+      const renderCardHTML = (acc) => {
+        const st = statsMap[acc.id];
+        if (acc.type === 'credit') {
+          const currentDebt = st.settledBalance < 0 ? Math.abs(st.settledBalance) : 0;
+          const surplus = st.settledBalance > 0 ? st.settledBalance : 0;
+          const availableCredit = Math.max(0, acc.creditLimit - currentDebt + surplus);
+          const futureBal = st.settledBalance + st.inTransitIn;
+          const futureDebt = futureBal < 0 ? Math.abs(futureBal) : 0;
+
+          return `
+            <div class="account-card credit">
+              <div class="acc-top">
+                <div class="acc-name">${acc.name}</div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span class="acc-tag tag-credit">信用卡</span>
+                  <button class="action-link" onclick="editAccount('${acc.id}')">編輯</button>
+                  <button class="action-link del" onclick="deleteAccount('${acc.id}')">刪除</button>
+                </div>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:baseline;">
+                <div>
+                  <div style="font-size:0.72rem; color:var(--text-muted);">目前實際欠款</div>
+                  <div class="acc-bal ${currentDebt > 0 ? 'text-loss' : 'text-profit'}">${fmt(currentDebt)}</div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-size:0.72rem; color:var(--text-muted);">目前可用額度</div>
+                  <div style="font-size:1.1rem; font-weight:800; color:var(--accent);">${fmt(availableCredit)}</div>
+                </div>
+              </div>
+              <div class="cc-grid">
+                <div class="cc-metric">
+                  <span>信用總額度 (Limit)</span>
+                  <strong>${fmt(acc.creditLimit)}</strong>
+                </div>
+                <div class="cc-metric">
+                  <span>處理中退款 (In-Transit)</span>
+                  <strong class="text-warning">+${fmt(st.inTransitIn)}</strong>
+                </div>
+                <div class="cc-metric" style="grid-column: span 2;">
+                  <span>未來預計結餘 (計入 In-Transit 退款入賬後)</span>
+                  <strong class="${futureDebt > 0 ? 'text-loss' : 'text-profit'}">
+                    ${futureDebt > 0 ? '預計剩餘欠款 ' + fmt(futureDebt) : '無欠款 (溢繳結餘 ' + fmt(Math.max(0, futureBal)) + ')'}
+                  </strong>
+                </div>
+              </div>
+            </div>
+          `;
+        } else {
+          const isBroker = acc.type === 'broker';
+          return `
+            <div class="account-card ${acc.type}">
+              <div class="acc-top">
+                <div class="acc-name">${acc.name}</div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span class="acc-tag ${isBroker ? 'tag-broker' : 'tag-bank'}">${isBroker ? '交易券商' : '銀行戶口'}</span>
+                  <button class="action-link" onclick="editAccount('${acc.id}')">編輯</button>
+                  <button class="action-link del" onclick="deleteAccount('${acc.id}')">刪除</button>
+                </div>
+              </div>
+              <div style="font-size:0.72rem; color:var(--text-muted);">目前可用餘額</div>
+              <div class="acc-bal">${fmt(st.settledBalance)}</div>
+              ${st.inTransitIn > 0 ? `<div style="font-size:0.74rem; color:var(--warning); margin-top:4px;">⏳ 在途入賬中 (In-Transit): +${fmt(st.inTransitIn)}</div>` : ''}
+            </div>
+          `;
+        }
+      };
+
+      document.getElementById('accounts-all-container').innerHTML = state.accounts.map(renderCardHTML).join('');
+      const creditAccs = state.accounts.filter(a => a.type === 'credit');
+      document.getElementById('accounts-credit-container').innerHTML = creditAccs.length > 0
+        ? creditAccs.map(renderCardHTML).join('')
+        : `<div class="empty-state">尚未建立任何信用卡戶口</div>`;
+    }
+
+    function renderRecordsSections() {
+      const mFilter = document.getElementById('filter-month').value;
+      const cFilter = document.getElementById('filter-category').value;
+      const sFilter = document.getElementById('filter-status').value;
+
+      const bankList = [], brokerList = [], creditList = [];
+
+      state.cashFlows.forEach(cf => {
+        if (mFilter && !cf.date.startsWith(mFilter)) return;
+        if (cFilter !== 'ALL' && cf.category !== cFilter) return;
+        if (sFilter !== 'ALL' && cf.status !== sFilter) return;
+
+        const fromAcc = cf.fromAccId ? getAcc(cf.fromAccId) : null;
+        const toAcc = cf.toAccId ? getAcc(cf.toAccId) : null;
+        const isTransit = cf.status === 'IN_TRANSIT';
+
+        const buildItem = (perspective) => {
+          let title = '', signedVal = 0, colorClass = '';
+          if (cf.mode === 'transfer') {
+            const dirTag = perspective === 'OUT' ? '[轉出]' : '[轉入]';
+            title = `${dirTag} ${fromAcc ? fromAcc.name : '外部'} ➔ ${toAcc ? toAcc.name : '外部'}`;
+            signedVal = perspective === 'OUT' ? -cf.amount : cf.amount;
+            colorClass = perspective === 'OUT' ? 'text-loss' : 'text-profit';
+          } else if (cf.mode === 'expense') {
+            title = `${cf.category} · ${fromAcc ? fromAcc.name : '未知戶口'}`;
+            signedVal = -cf.amount;
+            colorClass = 'text-loss';
+          } else {
+            title = `${cf.category} · ${toAcc ? toAcc.name : '未知戶口'}`;
+            signedVal = cf.amount;
+            colorClass = 'text-profit';
+          }
+
+          const statusHtml = isTransit
+            ? `<button class="settle-btn" onclick="confirmSettled(${cf.id})">⏳ 處理中 · 點擊確認入賬</button>`
+            : `<span class="settled-badge">✓ 已入賬</span>`;
+
+          return {
+            date: cf.date,
+            id: cf.id,
+            signedVal,
+            html: `
+              <div class="list-item">
+                <div class="list-left">
+                  <div class="list-title">
+                    <span>${title}</span>
+                    <span class="acc-tag tag-broker" style="font-size:0.65rem;">${cf.category}</span>
+                  </div>
+                  <div class="list-sub">${cf.date}${cf.note ? ' · ' + cf.note : ''}</div>
+                  <div style="margin-top:5px;">${statusHtml}</div>
+                </div>
+                <div class="list-right">
+                  <div class="list-amount ${colorClass}">${signedVal >= 0 ? '+' : ''}${fmt(signedVal)}</div>
+                  <div class="action-links">
+                    <button class="action-link" onclick="editCashFlow(${cf.id})">編輯</button>
+                    <button class="action-link del" onclick="deleteCashFlow(${cf.id})">刪除</button>
+                  </div>
+                </div>
+              </div>
+            `
+          };
+        };
+
+        if (fromAcc) {
+          const item = buildItem('OUT');
+          if (fromAcc.type === 'bank') bankList.push(item);
+          else if (fromAcc.type === 'broker') brokerList.push(item);
+          else if (fromAcc.type === 'credit') creditList.push(item);
+        }
+        if (toAcc) {
+          const item = buildItem('IN');
+          if (toAcc.type === 'bank') bankList.push(item);
+          else if (toAcc.type === 'broker') brokerList.push(item);
+          else if (toAcc.type === 'credit') creditList.push(item);
+        }
+      });
+
+      state.trades.forEach(t => {
+        if (mFilter && !t.date.startsWith(mFilter)) return;
+        if (cFilter !== 'ALL' && cFilter !== '投資損益') return;
+        if (sFilter === 'IN_TRANSIT') return;
+
+        const acc = getAcc(t.accountId);
+        brokerList.push({
+          date: t.date,
+          id: t.id,
+          signedVal: t.net,
+          html: `
+            <div class="list-item">
+              <div class="list-left">
+                <div class="list-title">
+                  <span>${t.symbol}</span>
+                  <span class="acc-tag tag-broker" style="font-size:0.65rem;">投資損益</span>
+                  <span style="font-size:0.72rem; color:var(--text-muted);">${acc ? acc.name : ''}</span>
+                </div>
+                <div class="list-sub">${t.date} · 毛利 ${fmt(t.gross)} / 費 ${fmt(t.fee)}${t.note ? ' · ' + t.note : ''}</div>
+              </div>
+              <div class="list-right">
+                <div class="list-amount ${t.net >= 0 ? 'text-profit' : 'text-loss'}">${t.net >= 0 ? '+' : ''}${fmt(t.net)}</div>
+                <div class="action-links">
+                  <button class="action-link" onclick="editTrade(${t.id})">編輯</button>
+                  <button class="action-link del" onclick="deleteTrade(${t.id})">刪除</button>
+                </div>
+              </div>
+            </div>
+          `
+        });
+      });
+
+      const renderSorted = (arr, containerId, emptyMsg) => {
+        arr.sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
+        document.getElementById(containerId).innerHTML = arr.length > 0
+          ? arr.map(x => x.html).join('')
+          : `<div class="empty-state">${emptyMsg}</div>`;
+      };
+
+      renderSorted(bankList, 'list-bank-records', '尚無符合條件的銀行紀錄');
+      renderSorted(brokerList, 'list-broker-records', '尚無符合條件的券商紀錄');
+      renderSorted(creditList, 'list-credit-records', '尚無符合條件的信用卡紀錄');
+
+      // 更新當前子版塊的篩選小計
+      const activeArr = currentSubTab.records === 'bank' ? bankList : (currentSubTab.records === 'broker' ? brokerList : creditList);
+      const sumVal = activeArr.reduce((s, x) => s + x.signedVal, 0);
+      document.getElementById('filter-summary-text').textContent = `篩選結果：共 ${activeArr.length} 筆 · 淨額 ${sumVal >= 0 ? '+' : ''}${fmt(sumVal)}`;
+    }
+
+    function renderCharts() {
+      const style = getComputedStyle(document.documentElement);
+      const gridColor = style.getPropertyValue('--chart-grid').trim();
+      const textColor = style.getPropertyValue('--chart-text').trim();
+
+      const allDatesSet = new Set();
+      state.trades.forEach(t => allDatesSet.add(t.date));
+      state.cashFlows.forEach(c => allDatesSet.add(c.date));
+      const sortedDates = Array.from(allDatesSet).sort();
+
+      const runningBal = {};
+      state.accounts.forEach(a => { runningBal[a.id] = Number(a.initialBalance) || 0; });
+
+      const netWorthSeries = [], brokerEquitySeries = [], purePnlSeries = [], dailyPnlSeries = [], dailyColors = [];
+      let cumPurePnl = 0;
+
+      sortedDates.forEach(d => {
+        state.cashFlows.filter(c => c.date === d).forEach(cf => {
+          if (cf.fromAccId && runningBal[cf.fromAccId] !== undefined) runningBal[cf.fromAccId] -= cf.amount;
+          if (cf.toAccId && runningBal[cf.toAccId] !== undefined && cf.status !== 'IN_TRANSIT') {
+            runningBal[cf.toAccId] += cf.amount;
+          }
+        });
+
+        let dayTradeNet = 0;
+        state.trades.filter(t => t.date === d).forEach(t => {
+          dayTradeNet += t.net;
+          if (t.accountId && runningBal[t.accountId] !== undefined) runningBal[t.accountId] += t.net;
+        });
+
+        cumPurePnl += dayTradeNet;
+
+        let dayBank = 0, dayBroker = 0, dayCreditDebt = 0;
+        state.accounts.forEach(a => {
+          const b = runningBal[a.id] || 0;
+          if (a.type === 'bank') dayBank += b;
+          else if (a.type === 'broker') dayBroker += b;
+          else if (a.type === 'credit' && b < 0) dayCreditDebt += Math.abs(b);
+        });
+
+        netWorthSeries.push(Number((dayBank + dayBroker - dayCreditDebt).toFixed(2)));
+        brokerEquitySeries.push(Number(dayBroker.toFixed(2)));
+        purePnlSeries.push(Number(cumPurePnl.toFixed(2)));
+        dailyPnlSeries.push(Number(dayTradeNet.toFixed(2)));
+        dailyColors.push(dayTradeNet >= 0 ? 'rgba(16, 185, 129, 0.85)' : 'rgba(239, 68, 68, 0.85)');
+      });
+
+      const scales = {
+        x: { ticks: { color: textColor, maxRotation: 0, autoSkip: true, maxTicksLimit: 6 }, grid: { display: false } },
+        y: { ticks: { color: textColor, font: { size: 10 } }, grid: { color: gridColor } }
+      };
+
+      const labels = sortedDates.length > 0 ? sortedDates : ['尚無數據'];
+
+      drawChart('netWorthCurveChart', 'line', labels, [
+        { label: '淨資產', data: sortedDates.length ? netWorthSeries : [0], borderColor: '#2563eb', backgroundColor: 'rgba(37,99,235,0.12)', fill: true, tension: 0.25, pointRadius: 3 }
+      ], scales);
+
+      drawChart('brokerEquityChart', 'line', labels, [
+        { label: '券商總資金', data: sortedDates.length ? brokerEquitySeries : [0], borderColor: '#0ea5e9', backgroundColor: 'rgba(14,165,233,0.12)', fill: true, tension: 0.25, pointRadius: 3 }
+      ], scales);
+
+      drawChart('purePnlChart', 'line', labels, [
+        { label: '累計純利潤', data: sortedDates.length ? purePnlSeries : [0], borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.12)', fill: true, tension: 0.25, pointRadius: 3 }
+      ], scales);
+
+      drawChart('dailyBarChart', 'bar', labels, [
+        { label: '當日淨損益', data: sortedDates.length ? dailyPnlSeries : [0], backgroundColor: sortedDates.length ? dailyColors : ['#cbd5e1'], borderRadius: 4 }
+      ], scales);
+
+      const expenseMap = {};
+      state.cashFlows.filter(c => c.mode === 'expense').forEach(c => {
+        expenseMap[c.category] = (expenseMap[c.category] || 0) + c.amount;
+      });
+      const pieLabels = Object.keys(expenseMap);
+      const pieVals = Object.values(expenseMap);
+
+      const ctxPie = document.getElementById('expensePieChart');
+      if (ctxPie) {
+        if (charts['expensePieChart']) charts['expensePieChart'].destroy();
+        charts['expensePieChart'] = new Chart(ctxPie, {
+          type: 'doughnut',
+          data: {
+            labels: pieLabels.length ? pieLabels : ['尚無洗費紀錄'],
+            datasets: [{
+              data: pieVals.length ? pieVals : [1],
+              backgroundColor: pieVals.length ? ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#64748b'] : ['#cbd5e1'],
+              borderWidth: 0
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'right', labels: { color: textColor, boxWidth: 12 } } }
+          }
+        });
+      }
+    }
+
+    function drawChart(id, type, labels, datasets, scales) {
+      const ctx = document.getElementById(id);
+      if (!ctx) return;
+      if (charts[id]) charts[id].destroy();
+      charts[id] = new Chart(ctx, {
+        type,
+        data: { labels, datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: { legend: { display: false } },
+          scales
+        }
+      });
+    }
+
+    function exportJSON() {
+      const payload = { version: '3.0', exportedAt: new Date().toISOString(), data: state };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Asset_Tracker_Backup_${new Date().toISOString().split('T')[0]}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportCSV() {
+      const lines = ['類別,日期,種類/品種,轉出戶口,轉入/所屬戶口,金額/毛額,手續費,淨額,狀態,備註'];
+      state.cashFlows.forEach(c => {
+        const f = c.fromAccId ? (getAcc(c.fromAccId)?.name || '未知') : '-';
+        const t = c.toAccId ? (getAcc(c.toAccId)?.name || '未知') : '-';
+        lines.push([c.mode, c.date, c.category, f, t, c.amount, 0, c.amount, c.status, `"${(c.note || '').replace(/"/g, '""')}"`].join(','));
+      });
+      state.trades.forEach(t => {
+        const a = getAcc(t.accountId)?.name || '未知';
+        lines.push(['TRADE', t.date, t.symbol, '-', a, t.gross, t.fee, t.net, 'SETTLED', `"${(t.note || '').replace(/"/g, '""')}"`].join(','));
+      });
+      const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Asset_Tracker_${new Date().toISOString().split('T')[0]}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const importedData = parsed.data ? parsed.data : parsed;
+          if (!Array.isArray(importedData.accounts) || !Array.isArray(importedData.trades) || !Array.isArray(importedData.cashFlows)) {
+            throw new Error('格式錯誤');
+          }
+          if (!confirm(`確定匯入？（${importedData.accounts.length} 戶口、${importedData.trades.length} 投資、${importedData.cashFlows.length} 收支，將覆蓋現有資料）`)) {
+            event.target.value = '';
+            return;
+          }
+          state = importedData;
+          saveState();
+          refreshAll();
+          closeModal();
+          alert('✅ 備份已成功匯入！');
+        } catch (err) {
+          alert('❌ 匯入失敗：請確認選擇正確的 .json 備份檔。');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    function clearAllData() {
+      if (!confirm('警告：將清空所有紀錄與戶口，建議先下載 JSON 備份！確定清空？')) return;
+      state = {
+        accounts: [
+          { id: 'acc_bank_1', name: '主力儲蓄銀行', type: 'bank', initialBalance: 0, creditLimit: 0 },
+          { id: 'acc_broker_1', name: '交易券商戶口', type: 'broker', initialBalance: 0, creditLimit: 0 },
+          { id: 'acc_cc_1', name: '常用信用卡', type: 'credit', initialBalance: 0, creditLimit: 50000 }
+        ],
+        trades: [],
+        cashFlows: []
+      };
+      saveState();
+      refreshAll();
+      closeModal();
+    }
+
+    function loadSampleData() {
+      if (!confirm('載入示範數據將覆蓋現有資料，確定繼續？')) return;
+      state = {
+        accounts: [
+          { id: 'acc_hsbc', name: '匯豐儲蓄銀行', type: 'bank', initialBalance: 60000, creditLimit: 0 },
+          { id: 'acc_broker', name: '主力交易券商', type: 'broker', initialBalance: 0, creditLimit: 0 },
+          { id: 'acc_cc', name: '日常現金回贈卡', type: 'credit', initialBalance: 0, creditLimit: 50000 }
+        ],
+        cashFlows: [
+          { id: 1, date: '2026-11-01', mode: 'transfer', category: '出入金/轉帳', amount: 15000, fromAccId: 'acc_hsbc', toAccId: 'acc_broker', status: 'SETTLED', note: '銀行入金至券商' },
+          { id: 2, date: '2026-11-04', mode: 'expense', category: '餐飲美食', amount: 1200, fromAccId: 'acc_cc', toAccId: null, status: 'SETTLED', note: '週末家庭聚餐刷卡' },
+          { id: 3, date: '2026-11-07', mode: 'expense', category: '購物消費', amount: 2300, fromAccId: 'acc_cc', toAccId: null, status: 'SETTLED', note: '購買運動裝備刷卡' },
+          { id: 4, date: '2026-11-12', mode: 'transfer', category: '出入金/轉帳', amount: 2000, fromAccId: 'acc_broker', toAccId: 'acc_cc', status: 'IN_TRANSIT', note: '投資獲利退款至信用卡（預計1-2日到賬）' }
+        ],
+        trades: [
+          { id: 101, date: '2026-11-02', accountId: 'acc_broker', symbol: 'XAUUSD', gross: 850, fee: 16, net: 834, note: '突破箱體順勢單' },
+          { id: 102, date: '2026-11-05', accountId: 'acc_broker', symbol: 'HK50F', gross: -280, fee: 18, net: -298, note: '假突破嚴格止損' },
+          { id: 103, date: '2026-11-10', accountId: 'acc_broker', symbol: 'XAUUSD', gross: 1650, fee: 22, net: 1628, note: '單邊趨勢波段獲利' }
+        ]
+      };
+      saveState();
+      refreshAll();
+    }
+  </script>
+</body>
+</html>
