@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>全資產與投資帳本 Pro</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="TradeFlow" />
+  <title>TradeFlow</title>
+  <link id="app-icon-link" rel="apple-touch-icon" sizes="180x180" href="" />
+  <link id="favicon-link" rel="icon" type="image/png" href="" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <style>
     :root, [data-theme="light"] {
@@ -94,11 +99,19 @@
     }
 
     .brand-title {
-      font-size: 1.05rem;
+      font-size: 1.15rem;
       font-weight: 800;
+      letter-spacing: -0.3px;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
+    }
+
+    .brand-logo-svg {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      flex-shrink: 0;
     }
 
     .header-btns {
@@ -315,7 +328,9 @@
       gap: 6px;
       margin-bottom: 8px;
     }
-    .filter-bar select, .filter-bar input {
+    .filter-bar select {
+      width: 100%;
+      min-width: 0;
       padding: 7px 6px;
       font-size: 0.76rem;
       border-radius: 8px;
@@ -481,7 +496,10 @@
     }
     .sheet-tab.active { background: var(--accent); color: #ffffff; }
 
-    .form-group { margin-bottom: 12px; }
+    .form-group {
+      margin-bottom: 12px;
+      min-width: 0;
+    }
     .form-group label {
       display: block;
       font-size: 0.78rem;
@@ -490,15 +508,32 @@
       margin-bottom: 4px;
     }
 
+    /* 徹底修復 iOS Safari <input type="date"> 寬度溢出與重疊問題 */
     input, select {
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
       background-color: var(--bg-surface-2);
       border: 1px solid var(--border);
       color: var(--text-main);
-      padding: 10px 12px;
+      padding: 10px 10px;
       border-radius: 8px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    input[type="date"] {
+      display: block;
+      min-height: 41px;
+      font-size: 0.84rem;
+      padding: 9px 8px;
+    }
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      padding-right: 28px;
     }
     input:focus, select:focus { border-color: var(--accent); }
 
@@ -518,10 +553,17 @@
     .checkbox-row input[type="checkbox"] {
       width: 18px;
       height: 18px;
+      flex-shrink: 0;
+      -webkit-appearance: checkbox;
+      appearance: checkbox;
       accent-color: var(--warning);
     }
 
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .row-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 10px;
+    }
 
     .submit-btn {
       width: 100%;
@@ -547,7 +589,22 @@
     <!-- 頂部固定導航 -->
     <header class="top-header">
       <div class="brand-bar">
-        <div class="brand-title">📊 資產與投資帳本</div>
+        <div class="brand-title">
+          <!-- 專屬品牌向量圖標 -->
+          <svg class="brand-logo-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#1E3A8A"/>
+                <stop offset="100%" stop-color="#2563EB"/>
+              </linearGradient>
+            </defs>
+            <rect width="64" height="64" rx="16" fill="url(#logoGrad)"/>
+            <path d="M14 44L26 31L35 38L50 20" stroke="#34D399" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M40 20H50V30" stroke="#34D399" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="14" cy="44" r="3.5" fill="#FBBF24"/>
+          </svg>
+          <span>TradeFlow</span>
+        </div>
         <div class="header-btns">
           <button class="icon-btn" id="theme-toggle-btn" onclick="toggleTheme()">🌙 深色</button>
           <button class="icon-btn" onclick="openModal('backup')">備份/匯入</button>
@@ -693,7 +750,9 @@
       <!-- ==================== 3. 紀錄主頁籤 ==================== -->
       <div id="view-records" class="hidden">
         <div class="filter-bar">
-          <input type="month" id="filter-month" onchange="renderRecordsSections()" title="篩選月份" />
+          <select id="filter-month" onchange="renderRecordsSections()">
+            <option value="">全部月份</option>
+          </select>
           <select id="filter-category" onchange="renderRecordsSections()">
             <option value="ALL">全部種類</option>
             <option value="投資損益">投資損益</option>
@@ -917,7 +976,80 @@
     let state = { accounts: [], trades: [], cashFlows: [] };
     let charts = {};
 
+    // 動態繪製高解析度 iOS 主畫面 App 圖示 (Apple Touch Icon)
+    function generateAppIcon() {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+
+        // 深藍金融科技漸層背景
+        const grad = ctx.createLinearGradient(0, 0, 512, 512);
+        grad.addColorStop(0, '#0f172a');
+        grad.addColorStop(0.5, '#1e3a8a');
+        grad.addColorStop(1, '#2563eb');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 512, 512);
+
+        // 微妙網格背景線
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
+        ctx.lineWidth = 2;
+        for (let i = 96; i < 512; i += 80) {
+          ctx.beginPath(); ctx.moveTo(i, 64); ctx.lineTo(i, 448); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(64, i); ctx.lineTo(448, i); ctx.stroke();
+        }
+
+        // 上升資金折線陰影與漸層填充
+        ctx.beginPath();
+        ctx.moveTo(96, 360);
+        ctx.lineTo(205, 255);
+        ctx.lineTo(285, 305);
+        ctx.lineTo(410, 155);
+        ctx.lineTo(410, 410);
+        ctx.lineTo(96, 410);
+        ctx.closePath();
+        const areaGrad = ctx.createLinearGradient(0, 150, 0, 410);
+        areaGrad.addColorStop(0, 'rgba(52, 211, 153, 0.35)');
+        areaGrad.addColorStop(1, 'rgba(52, 211, 153, 0.0)');
+        ctx.fillStyle = areaGrad;
+        ctx.fill();
+
+        // 翡翠綠上升趨勢主線
+        ctx.beginPath();
+        ctx.moveTo(96, 360);
+        ctx.lineTo(205, 255);
+        ctx.lineTo(285, 305);
+        ctx.lineTo(410, 155);
+        ctx.strokeStyle = '#34d399';
+        ctx.lineWidth = 26;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+
+        // 箭頭頂端
+        ctx.beginPath();
+        ctx.moveTo(335, 155);
+        ctx.lineTo(410, 155);
+        ctx.lineTo(410, 230);
+        ctx.strokeStyle = '#34d399';
+        ctx.lineWidth = 26;
+        ctx.stroke();
+
+        // 金色起點圓點
+        ctx.beginPath();
+        ctx.arc(96, 360, 18, 0, Math.PI * 2);
+        ctx.fillStyle = '#fbbf24';
+        ctx.fill();
+
+        const pngDataUrl = canvas.toDataURL('image/png');
+        document.getElementById('app-icon-link').href = pngDataUrl;
+        document.getElementById('favicon-link').href = pngDataUrl;
+      } catch (e) {}
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
+      generateAppIcon();
       applyTheme(localStorage.getItem(THEME_KEY) || 'light');
 
       const today = new Date().toISOString().split('T')[0];
@@ -968,7 +1100,6 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    // 主頁籤切換
     function switchMainTab(mainId) {
       currentMainTab = mainId;
       document.querySelectorAll('.main-tab-btn').forEach(btn => {
@@ -984,7 +1115,6 @@
       if (mainId === 'records') renderRecordsSections();
     }
 
-    // 渲染子頁籤按鈕
     function renderSubTabs() {
       const container = document.getElementById('sub-tabs-container');
       const list = SUB_TABS[currentMainTab];
@@ -1003,7 +1133,6 @@
       if (currentMainTab === 'records') renderRecordsSections();
     }
 
-    // 修復後：僅針對 .sub-view 切換顯示，絕不誤隱藏 #sub-tabs-container
     function applySubTabVisibility() {
       document.querySelectorAll('.sub-view').forEach(el => el.classList.add('hidden'));
       const target = document.getElementById(`sub-${currentMainTab}-${currentSubTab[currentMainTab]}`);
@@ -1014,7 +1143,6 @@
       }
     }
 
-    // Modal 控制
     function openModal(sheet = 'trade', isEdit = false) {
       if (!isEdit) {
         editingTradeId = null;
@@ -1134,7 +1262,18 @@
       if (!editingCashId) updateCashFormUI();
     }
 
-    // 編輯觸發函式
+    function updateMonthFilterOptions() {
+      const monthSelect = document.getElementById('filter-month');
+      const prevVal = monthSelect.value;
+      const monthsSet = new Set();
+      state.trades.forEach(t => { if (t.date && t.date.length >= 7) monthsSet.add(t.date.slice(0, 7)); });
+      state.cashFlows.forEach(c => { if (c.date && c.date.length >= 7) monthsSet.add(c.date.slice(0, 7)); });
+
+      const sortedMonths = Array.from(monthsSet).sort().reverse();
+      monthSelect.innerHTML = `<option value="">全部月份</option>` + sortedMonths.map(m => `<option value="${m}">${m}</option>`).join('');
+      if (prevVal && sortedMonths.includes(prevVal)) monthSelect.value = prevVal;
+    }
+
     function editTrade(id) {
       const t = state.trades.find(x => x.id === id);
       if (!t) return;
@@ -1182,7 +1321,6 @@
       document.getElementById('in-acc-limit').value = acc.creditLimit || 50000;
     }
 
-    // 提交表單
     function submitTrade(e) {
       e.preventDefault();
       const payload = {
@@ -1290,7 +1428,7 @@
     }
 
     function deleteAccount(id) {
-      if (!confirm('確定刪除此戶口？（相關歷史紀錄將顯示為未知戶口）')) return;
+      if (!confirm('確定刪除此戶口？')) return;
       state.accounts = state.accounts.filter(a => a.id !== id);
       saveState();
       refreshAll();
@@ -1312,7 +1450,6 @@
       return state.accounts.find(a => a.id === id);
     }
 
-    // 核心帳務計算
     function computeAccountStats() {
       const stats = {};
       state.accounts.forEach(a => {
@@ -1340,6 +1477,7 @@
     }
 
     function refreshAll() {
+      updateMonthFilterOptions();
       const statsMap = computeAccountStats();
 
       let bankCashTotal = 0, brokerEquityTotal = 0, totalCreditDebt = 0, totalInTransit = 0;
@@ -1357,7 +1495,6 @@
       const netWorth = bankCashTotal + brokerEquityTotal - totalCreditDebt;
       const projectedNetWorth = netWorth + totalInTransit;
 
-      // 交易績效計算
       let netPnl = 0, totalFees = 0, winCount = 0, lossCount = 0, grossWin = 0, grossLoss = 0;
       let runPnl = 0, peakPnl = 0, maxDD = 0;
       const symbolMap = {};
@@ -1398,7 +1535,6 @@
       });
       const roi = brokerPrincipal > 0 ? (netPnl / brokerPrincipal) * 100 : 0;
 
-      // 更新總覽 UI
       document.getElementById('ov-networth').textContent = fmt(netWorth);
       const projEl = document.getElementById('ov-projected-nw');
       if (totalInTransit > 0) {
@@ -1426,7 +1562,6 @@
       document.getElementById('ov-avg-wl').textContent = `均賺 ${fmt(avgWin)} / 均賠 ${fmt(avgLoss)}`;
       document.getElementById('ov-mdd').textContent = `-${fmt(maxDD)}`;
 
-      // 更新品種績效表
       const symBody = document.getElementById('symbol-stats-body');
       const symEntries = Object.entries(symbolMap).sort((a, b) => b[1].net - a[1].net);
       symBody.innerHTML = symEntries.length > 0
@@ -1640,7 +1775,6 @@
       renderSorted(brokerList, 'list-broker-records', '尚無符合條件的券商紀錄');
       renderSorted(creditList, 'list-credit-records', '尚無符合條件的信用卡紀錄');
 
-      // 更新當前子版塊的篩選小計
       const activeArr = currentSubTab.records === 'bank' ? bankList : (currentSubTab.records === 'broker' ? brokerList : creditList);
       const sumVal = activeArr.reduce((s, x) => s + x.signedVal, 0);
       document.getElementById('filter-summary-text').textContent = `篩選結果：共 ${activeArr.length} 筆 · 淨額 ${sumVal >= 0 ? '+' : ''}${fmt(sumVal)}`;
@@ -1763,12 +1897,12 @@
     }
 
     function exportJSON() {
-      const payload = { version: '3.0', exportedAt: new Date().toISOString(), data: state };
+      const payload = { version: '3.1', exportedAt: new Date().toISOString(), data: state };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Asset_Tracker_Backup_${new Date().toISOString().split('T')[0]}.json`;
+      a.download = `TradeFlow_Backup_${new Date().toISOString().split('T')[0]}.json`;
       a.click();
       URL.revokeObjectURL(url);
     }
@@ -1788,7 +1922,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Asset_Tracker_${new Date().toISOString().split('T')[0]}.csv`;
+      a.download = `TradeFlow_${new Date().toISOString().split('T')[0]}.csv`;
       a.click();
       URL.revokeObjectURL(url);
     }
