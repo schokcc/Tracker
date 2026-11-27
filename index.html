@@ -82,7 +82,7 @@
       box-shadow: 0 0 30px rgba(0, 0, 0, 0.15);
     }
 
-    /* 備份與主動式助理提醒橫幅 */
+    /* 頂部提醒橫幅 */
     .top-banner {
       padding: 8px 14px;
       font-size: 0.74rem;
@@ -96,18 +96,12 @@
     .banner-warn { background-color: var(--warning-soft); color: var(--warning); }
     .banner-info { background-color: var(--accent-soft); color: var(--accent); }
     .top-banner button {
-      background: currentColor;
-      border: none;
-      padding: 3px 9px;
-      border-radius: 6px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
+      background: currentColor; border: none; padding: 3px 9px; border-radius: 6px;
+      font-size: 0.7rem; font-weight: 700; cursor: pointer; white-space: nowrap;
     }
     .top-banner button span { color: #ffffff; }
 
-    /* 頂部導航 */
+    /* 頂部固定導航 */
     .top-header {
       position: sticky;
       top: 0;
@@ -124,7 +118,7 @@
     }
 
     .brand-title {
-      font-size: 1.1rem;
+      font-size: 1.12rem;
       font-weight: 800;
       letter-spacing: -0.3px;
       display: flex;
@@ -133,24 +127,24 @@
     }
 
     .brand-logo-svg { width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0; }
-    .header-btns { display: flex; gap: 5px; }
+    .header-btns { display: flex; gap: 6px; }
 
     .icon-btn {
       background: var(--bg-surface-2);
       border: 1px solid var(--border);
       color: var(--text-main);
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 600;
-      padding: 5px 8px;
+      padding: 5px 9px;
       border-radius: 6px;
       cursor: pointer;
     }
 
-    /* 主頁籤 */
-    .main-tabs { display: grid; grid-template-columns: repeat(3, 1fr); padding: 0 12px; gap: 8px; }
+    /* 4 主頁籤：報告 / 戶口 / 紀錄 / 記事 */
+    .main-tabs { display: grid; grid-template-columns: repeat(4, 1fr); padding: 0 8px; gap: 4px; }
     .main-tab-btn {
       background: transparent; border: none; color: var(--text-muted);
-      font-size: 0.94rem; font-weight: 700; padding: 9px 4px; position: relative; cursor: pointer;
+      font-size: 0.92rem; font-weight: 700; padding: 9px 2px; position: relative; cursor: pointer;
     }
     .main-tab-btn.active { color: var(--accent); }
     .main-tab-btn.active::after {
@@ -206,26 +200,21 @@
     .budget-track { width: 100%; height: 9px; background: var(--bg-surface-2); border-radius: 999px; overflow: hidden; }
     .budget-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
 
-    /* 一鍵常用模板快捷列 */
-    .presets-bar {
-      display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-bottom: 10px; padding-bottom: 2px;
-    }
+    /* 一鍵常用模板與最近品種快捷列 */
+    .presets-bar { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-bottom: 10px; padding-bottom: 2px; }
     .presets-bar::-webkit-scrollbar { display: none; }
     .preset-chip {
       background: var(--bg-surface); border: 1px solid var(--border); border-radius: 10px;
       padding: 6px 10px; font-size: 0.75rem; font-weight: 700; white-space: nowrap;
       cursor: pointer; display: flex; align-items: center; gap: 5px; box-shadow: var(--shadow);
     }
-    .preset-chip:active { transform: scale(0.96); }
     .preset-add-chip { background: var(--accent-soft); color: var(--accent); border-color: rgba(37, 99, 235, 0.3); }
 
-    /* 交易情緒/執行標籤選取器 */
-    .tag-picker { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tag-pill {
-      background: var(--bg-surface-2); border: 1px solid var(--border); color: var(--text-muted);
-      padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; cursor: pointer;
+    .recent-symbols-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .sym-chip {
+      background: var(--bg-surface-2); border: 1px solid var(--border); color: var(--text-main);
+      padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; cursor: pointer;
     }
-    .tag-pill.selected { background: var(--accent); border-color: var(--accent); color: #ffffff; }
 
     /* 交易日曆熱力圖 */
     .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
@@ -249,18 +238,34 @@
     .mini-table td { padding: 8px 4px; border-bottom: 1px solid var(--bg-surface-2); font-variant-numeric: tabular-nums; }
     .mini-table th:last-child, .mini-table td:last-child { text-align: right; }
 
-    /* 戶口卡片 */
+    /* 戶口卡片與排序控制 */
     .account-card {
       background-color: var(--bg-surface); border: 1px solid var(--border);
       border-radius: 14px; padding: 15px; margin-bottom: 12px; box-shadow: var(--shadow);
+      transition: transform 0.15s, box-shadow 0.15s;
     }
     .account-card.broker { border-left: 4px solid var(--accent); }
     .account-card.bank { border-left: 4px solid var(--profit); }
     .account-card.credit { border-left: 4px solid var(--warning); }
     .account-card.archived { opacity: 0.65; border-left: 4px solid var(--text-muted); }
+    .account-card.dragging { opacity: 0.85; transform: scale(1.02); box-shadow: 0 10px 25px rgba(37, 99, 235, 0.25); border-color: var(--accent); }
+
+    .sort-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--accent-soft); padding: 6px 10px; border-radius: 8px; margin-bottom: 10px;
+      color: var(--accent); font-size: 0.76rem; font-weight: 700;
+    }
+    .drag-handle {
+      cursor: grab; font-size: 1.1rem; padding: 2px 8px; user-select: none; touch-action: none;
+    }
+    .sort-arrows { display: flex; gap: 6px; }
+    .sort-arrow-btn {
+      background: var(--bg-surface); border: 1px solid var(--border); color: var(--text-main);
+      width: 28px; height: 26px; border-radius: 6px; font-weight: 800; cursor: pointer;
+    }
 
     .acc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .acc-name { font-size: 0.98rem; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .acc-name { font-size: 0.96rem; font-weight: 700; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .curr-pill { font-size: 0.65rem; background: var(--bg-surface-2); border: 1px solid var(--border); padding: 1px 5px; border-radius: 4px; color: var(--text-muted); font-weight: 700; }
 
     .acc-tag { font-size: 0.68rem; padding: 2px 7px; border-radius: 999px; font-weight: 700; }
@@ -277,6 +282,45 @@
     .payoff-btn {
       width: 100%; margin-top: 10px; background: var(--accent-soft); color: var(--accent);
       border: 1px solid rgba(37, 99, 235, 0.3); padding: 8px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+
+    /* 20x20 網格記事本樣式 */
+    .note-toolbar {
+      background: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px; margin-bottom: 10px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .note-tool-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: space-between; }
+    .color-dots { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+    .color-dot {
+      width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--border);
+      cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 800;
+    }
+    .note-mini-btn {
+      background: var(--bg-surface-2); border: 1px solid var(--border); color: var(--text-main);
+      padding: 4px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+    }
+    .note-mini-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .grid-scroll-wrap {
+      overflow: auto; max-height: 62vh; background: var(--bg-surface);
+      border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow);
+      -webkit-overflow-scrolling: touch;
+    }
+    .note-table { border-collapse: collapse; table-layout: fixed; }
+    .note-table th {
+      background: var(--bg-surface-2); color: var(--text-muted); font-size: 0.68rem; font-weight: 700;
+      border: 1px solid var(--border); padding: 4px; text-align: center; user-select: none;
+    }
+    .note-table td {
+      border: 1px solid var(--border); padding: 0; vertical-align: middle; position: relative;
+    }
+    .note-table td.selected-cell {
+      outline: 2.5px solid var(--accent); outline-offset: -2px; z-index: 2;
+    }
+    .grid-cell-edit {
+      width: 100%; min-height: 34px; padding: 6px 7px; outline: none; word-break: break-word;
+      line-height: 1.3; display: block;
     }
 
     /* 搜尋與篩選 */
@@ -379,10 +423,9 @@
     .btn-danger { background-color: var(--loss); }
     .btn-secondary { background-color: var(--bg-surface-2); color: var(--text-main); border: 1px solid var(--border); }
 
-    /* 計算機結果框 */
-    .calc-result-box {
-      background: var(--accent-soft); border: 1px solid rgba(37, 99, 235, 0.3);
-      border-radius: 12px; padding: 14px; text-align: center; margin-top: 10px;
+    .tag-pill {
+      background: var(--bg-surface-2); border: 1px solid var(--border); color: var(--text-muted);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 600; cursor: pointer;
     }
 
     .hidden { display: none !important; }
@@ -400,7 +443,7 @@
     <!-- 主動式財務助理提醒橫幅 -->
     <div id="assistant-banner" class="top-banner banner-info hidden">
       <span id="assistant-banner-text">🔔 助理提醒</span>
-      <button id="assistant-banner-btn" onclick="handleAssistantAction()"><span>查看</span></button>
+      <button onclick="handleAssistantAction()"><span>查看</span></button>
     </div>
 
     <!-- 頂部固定導航 -->
@@ -423,18 +466,18 @@
           <span>TradeFlow</span>
         </div>
         <div class="header-btns">
-          <button class="icon-btn" onclick="openStandaloneModal('calc')" title="倉位計算機">🧮</button>
           <button class="icon-btn" id="privacy-btn" onclick="togglePrivacy()" title="私隱遮罩">👁️</button>
           <button class="icon-btn" id="theme-toggle-btn" onclick="toggleTheme()">🌙</button>
           <button class="icon-btn" onclick="openModal('backup')">設定</button>
         </div>
       </div>
 
-      <!-- 主頁籤 -->
+      <!-- 4 主頁籤 -->
       <nav class="main-tabs">
         <button class="main-tab-btn active" data-main="report" onclick="switchMainTab('report')">報告</button>
         <button class="main-tab-btn" data-main="accounts" onclick="switchMainTab('accounts')">戶口</button>
         <button class="main-tab-btn" data-main="records" onclick="switchMainTab('records')">紀錄</button>
+        <button class="main-tab-btn" data-main="notes" onclick="switchMainTab('notes')">記事</button>
       </nav>
 
       <!-- 動態子頁籤容器 -->
@@ -515,7 +558,7 @@
           </div>
         </div>
 
-        <!-- 1-3：純利潤與量化分析（含情緒標籤統計） -->
+        <!-- 1-3：純利潤與分析 -->
         <div id="sub-report-pnl" class="sub-view hidden">
           <div class="card">
             <div class="card-title"><span>💹 累計純利潤線 (HKD · 排除出入金)</span></div>
@@ -528,13 +571,6 @@
           <div class="card">
             <div class="card-title"><span>📊 星期表現分析 (Day-of-Week P&L)</span></div>
             <div class="chart-box" style="height:180px;"><canvas id="weekdayChart"></canvas></div>
-          </div>
-          <div class="card">
-            <div class="card-title"><span>🏷️ 交易標籤與錯誤習慣歸因 (HKD)</span></div>
-            <table class="mini-table">
-              <thead><tr><th>標籤</th><th>次數</th><th>勝率</th><th>累計淨盈虧</th></tr></thead>
-              <tbody id="tag-stats-body"></tbody>
-            </table>
           </div>
           <div class="card">
             <div class="card-title"><span>🏆 各交易品種績效統計 (HKD)</span></div>
@@ -603,15 +639,18 @@
       <div id="view-accounts" class="hidden">
         <div id="sub-accounts-all" class="sub-view">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-            <span style="font-size:0.8rem; color:var(--text-muted);" id="rate-display-hint">匯率: 1 USD = 7.80 HKD</span>
-            <button class="icon-btn" style="background:var(--accent); border-color:var(--accent); color:#fff;" onclick="openModal('account')">＋ 新增戶口</button>
+            <span style="font-size:0.78rem; color:var(--text-muted);" id="rate-display-hint">匯率: 1 USD = 7.80 HKD</span>
+            <div style="display:flex; gap:6px;">
+              <button class="icon-btn" id="btn-sort-accounts" onclick="toggleAccountSortMode()">↕️ 排序</button>
+              <button class="icon-btn" style="background:var(--accent); border-color:var(--accent); color:#fff;" onclick="openModal('account')">＋ 新增</button>
+            </div>
           </div>
           <div id="accounts-all-container"></div>
         </div>
 
         <div id="sub-accounts-credit" class="sub-view hidden">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-            <span style="font-size:0.8rem; color:var(--text-muted);">額度、In-Transit 退款與一鍵還卡數</span>
+            <span style="font-size:0.78rem; color:var(--text-muted);">額度、In-Transit 退款與一鍵還卡數</span>
             <button class="icon-btn" style="background:var(--accent); border-color:var(--accent); color:#fff;" onclick="openModal('account')">＋ 新增信用卡</button>
           </div>
           <div id="accounts-credit-container"></div>
@@ -625,15 +664,13 @@
 
       <!-- ==================== 3. 紀錄主頁籤 ==================== -->
       <div id="view-records" class="hidden">
-        <!-- 一鍵常用記帳模板快捷列 -->
         <div id="records-presets-wrapper">
           <div class="presets-bar" id="presets-bar"></div>
         </div>
 
-        <!-- 一般流水的搜尋與篩選 -->
         <div id="records-filter-wrapper">
           <div class="search-box">
-            <input type="text" id="filter-search" placeholder="🔍 搜尋品種、標籤、備註、餐廳或戶口..." oninput="renderRecordsSections()" />
+            <input type="text" id="filter-search" placeholder="🔍 搜尋品種、備註、餐廳或戶口..." oninput="renderRecordsSections()" />
           </div>
           <div class="filter-bar">
             <select id="filter-month" onchange="renderRecordsSections()"><option value="">全部月份</option></select>
@@ -655,7 +692,6 @@
         <div id="sub-records-broker" class="sub-view hidden"><div id="list-broker-records"></div></div>
         <div id="sub-records-credit" class="sub-view hidden"><div id="list-credit-records"></div></div>
 
-        <!-- 3-4：週期費用子版塊 -->
         <div id="sub-records-recurring" class="sub-view hidden">
           <div class="kpi-grid-2" style="margin-bottom:12px;">
             <div class="mini-kpi">
@@ -674,14 +710,62 @@
             <span style="font-size:0.78rem; color:var(--text-muted);">到期自動入賬，亦可隨時手動觸發</span>
             <button class="icon-btn" style="background:var(--accent); border-color:var(--accent); color:#fff;" onclick="openRecurringModal()">＋ 新增週期項目</button>
           </div>
-
           <div id="list-recurring-items"></div>
         </div>
+      </div>
+
+      <!-- ==================== 4. 記事主頁籤（20×20 多分頁網格） ==================== -->
+      <div id="view-notes" class="hidden">
+        <!-- 網格格式與行列控制工具列 -->
+        <div class="note-toolbar">
+          <div class="note-tool-row">
+            <div style="display:flex; gap:5px; align-items:center;">
+              <span style="font-size:0.7rem; color:var(--text-muted); font-weight:700;">底色</span>
+              <div class="color-dots" id="note-bg-palette"></div>
+            </div>
+            <div style="display:flex; gap:4px;">
+              <button class="note-mini-btn" onclick="renameCurrentSheet()">改名</button>
+              <button class="note-mini-btn" style="color:var(--loss);" onclick="deleteCurrentSheet()">刪頁</button>
+            </div>
+          </div>
+
+          <div class="note-tool-row">
+            <div style="display:flex; gap:5px; align-items:center;">
+              <span style="font-size:0.7rem; color:var(--text-muted); font-weight:700;">字色</span>
+              <div class="color-dots" id="note-fg-palette"></div>
+            </div>
+            <div style="display:flex; gap:4px;">
+              <button class="note-mini-btn" id="btn-fs-sm" onclick="setCellFontSize('sm')">小</button>
+              <button class="note-mini-btn" id="btn-fs-md" onclick="setCellFontSize('md')">中</button>
+              <button class="note-mini-btn" id="btn-fs-lg" onclick="setCellFontSize('lg')">大</button>
+            </div>
+          </div>
+
+          <div class="note-tool-row" style="padding-top:4px; border-top:1px solid var(--bg-surface-2);">
+            <div style="display:flex; gap:4px; align-items:center;">
+              <span style="font-size:0.7rem; color:var(--text-muted); font-weight:700;">欄寬</span>
+              <button class="note-mini-btn" id="btn-cw-sm" onclick="setColWidth('sm')">窄</button>
+              <button class="note-mini-btn" id="btn-cw-md" onclick="setColWidth('md')">標準</button>
+              <button class="note-mini-btn" id="btn-cw-lg" onclick="setColWidth('lg')">寬</button>
+            </div>
+            <div style="display:flex; gap:4px; align-items:center;">
+              <button class="note-mini-btn" onclick="modGridSize('row', 1)">＋行</button>
+              <button class="note-mini-btn" onclick="modGridSize('row', -1)">－行</button>
+              <button class="note-mini-btn" onclick="modGridSize('col', 1)">＋列</button>
+              <button class="note-mini-btn" onclick="modGridSize('col', -1)">－列</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-scroll-wrap">
+          <table class="note-table" id="note-grid-table"></table>
+        </div>
+        <div style="font-size:0.7rem; color:var(--text-muted); text-align:right; margin-top:6px;" id="note-grid-info">8 行 × 4 列（上限 20×20）</div>
       </div>
     </main>
 
     <!-- 懸浮按鈕 -->
-    <button class="fab-btn" onclick="openModal('trade')" title="新增紀錄">＋</button>
+    <button class="fab-btn" id="fab-btn" onclick="openModal('trade')" title="新增紀錄">＋</button>
 
     <!-- 底部彈出面板 -->
     <div class="modal-backdrop" id="modal-backdrop" onclick="closeModalOnBackdrop(event)">
@@ -698,20 +782,20 @@
           <button class="sheet-tab" data-sheet="backup" onclick="switchSheetTab('backup')">設定/備份</button>
         </div>
 
-        <!-- 1. 投資損益表單（含情緒與執行標籤） -->
+        <!-- 1. 投資損益表單（精簡無標籤，含最近品種快捷） -->
         <form id="form-trade" onsubmit="submitTrade(event)">
           <div class="row-2">
             <div class="form-group"><label>日期</label><input type="date" id="in-trade-date" required /></div>
             <div class="form-group"><label>所屬券商戶口</label><select id="in-trade-acc" required></select></div>
           </div>
-          <div class="form-group"><label>交易品種 / 股票代號</label><input type="text" id="in-trade-symbol" placeholder="例如：XAUUSD / HK50F / NVDA" required /></div>
+          <div class="form-group">
+            <label>交易品種 / 股票代號</label>
+            <input type="text" id="in-trade-symbol" placeholder="例如：XAUUSD / HK50F / NVDA" required />
+            <div class="recent-symbols-bar" id="recent-symbols-bar"></div>
+          </div>
           <div class="row-2">
             <div class="form-group"><label>毛盈虧 (虧損填負數)</label><input type="number" step="0.01" id="in-trade-gross" placeholder="依戶口幣種" required /></div>
             <div class="form-group"><label>手續費 / 隔夜息</label><input type="number" step="0.01" min="0" id="in-trade-fee" value="0" required /></div>
-          </div>
-          <div class="form-group">
-            <label>情緒 / 執行標籤（可多選）</label>
-            <div class="tag-picker" id="trade-tag-picker"></div>
           </div>
           <div class="form-group"><label>交易筆記</label><input type="text" id="in-trade-note" placeholder="策略覆盤或檢討..." /></div>
           <button type="submit" class="submit-btn" id="btn-submit-trade">儲存投資紀錄</button>
@@ -748,10 +832,10 @@
           <button type="submit" class="submit-btn" id="btn-submit-cash">儲存紀錄</button>
         </form>
 
-        <!-- 3. 戶口表單 -->
+        <!-- 3. 戶口表單（含信用卡尾 4 位數） -->
         <form id="form-account" class="hidden" onsubmit="submitAccount(event)">
           <div class="row-2">
-            <div class="form-group"><label>戶口名稱</label><input type="text" id="in-acc-name" placeholder="如：匯豐 / FTMO" required /></div>
+            <div class="form-group"><label>戶口名稱</label><input type="text" id="in-acc-name" placeholder="如：渣打信用卡 / FTMO" required /></div>
             <div class="form-group">
               <label>結算幣種</label>
               <select id="in-acc-currency" required><option value="HKD">HKD (港幣)</option><option value="USD">USD (美元)</option></select>
@@ -766,9 +850,12 @@
             </div>
             <div class="form-group"><label id="label-acc-init">初始可用餘額</label><input type="number" step="0.01" id="in-acc-init" value="0" required /></div>
           </div>
-          <div class="row-2 hidden" id="group-credit-fields">
-            <div class="form-group"><label>信用總額度 (Limit)</label><input type="number" step="0.01" min="0" id="in-acc-limit" value="50000" /></div>
-            <div class="form-group"><label>截數日 / 還款日 (選填)</label><input type="text" id="in-acc-due" placeholder="如：每月 15 號" /></div>
+          <div id="group-credit-fields" class="hidden">
+            <div class="row-2">
+              <div class="form-group"><label>卡號尾 4 位數 (選填)</label><input type="text" id="in-acc-last4" maxlength="4" inputmode="numeric" placeholder="如：1234" /></div>
+              <div class="form-group"><label>信用總額度 (Limit)</label><input type="number" step="0.01" min="0" id="in-acc-limit" value="50000" /></div>
+            </div>
+            <div class="form-group"><label>截數日 / 還款日 (選填)</label><input type="text" id="in-acc-due" placeholder="如：每月 20 號" /></div>
           </div>
           <button type="submit" class="submit-btn" id="btn-submit-acc">建立戶口</button>
         </form>
@@ -837,25 +924,7 @@
           <button type="submit" class="submit-btn" id="btn-submit-rec">儲存週期項目</button>
         </form>
 
-        <!-- 6. 倉位計算機 (獨立面板) -->
-        <div id="form-calc" class="hidden">
-          <div class="row-2">
-            <div class="form-group"><label>帳戶本金 (USD/HKD)</label><input type="number" step="1" id="calc-equity" value="10000" oninput="runPositionCalc()" /></div>
-            <div class="form-group"><label>單筆風險比例 (%)</label><input type="number" step="0.1" id="calc-risk-pct" value="1.0" oninput="runPositionCalc()" /></div>
-          </div>
-          <div class="row-2">
-            <div class="form-group"><label>止損距離 (點數 / 價差)</label><input type="number" step="0.1" id="calc-sl" value="5" oninput="runPositionCalc()" /></div>
-            <div class="form-group"><label>每單位每點價值 (如 XAU=100)</label><input type="number" step="0.1" id="calc-pip-val" value="100" oninput="runPositionCalc()" /></div>
-          </div>
-          <div class="calc-result-box">
-            <div style="font-size:0.76rem; color:var(--text-muted);">單筆最大承擔風險金額</div>
-            <div id="calc-res-risk" style="font-size:1.3rem; font-weight:800; color:var(--loss); margin:2px 0 8px;">$100.00</div>
-            <div style="font-size:0.76rem; color:var(--text-muted);">建議開倉手數 / 單位數</div>
-            <div id="calc-res-size" style="font-size:1.6rem; font-weight:800; color:var(--accent);">0.20 手</div>
-          </div>
-        </div>
-
-        <!-- 7. 新增一鍵常用模板 (獨立面板) -->
+        <!-- 6. 一鍵常用模板面板 -->
         <form id="form-preset" class="hidden" onsubmit="submitPreset(event)">
           <div class="form-group"><label>快捷按鈕名稱</label><input type="text" id="in-pre-name" placeholder="例如：午餐 / 黑咖啡 / 搭車" required /></div>
           <div class="row-2">
@@ -874,12 +943,15 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'tradeflow_v5';
-    const THEME_KEY = 'tradeflow_theme_v5';
+    const STORAGE_KEY = 'tradeflow_v6';
+    const THEME_KEY = 'tradeflow_theme_v6';
     const BACKUP_TS_KEY = 'tradeflow_last_backup_ts';
 
     const DEFAULT_CATEGORIES = ['餐飲美食', '交通出行', '購物消費', '生活雜費', '家庭開支', '運動健身', '出入金/轉帳', '其他收支'];
-    const TRADE_TAGS = ['#按計劃執行', '#提早止盈', '#假突破追單', '#情緒報復單', '#移動止損', '#完美回踩'];
+    const NOTE_BG_COLORS = ['', '#fef9c3', '#dcfce7', '#dbeafe', '#fee2e2', '#f3e8ff', '#ffedd5', '#e2e8f0'];
+    const NOTE_FG_COLORS = ['', '#0f172a', '#dc2626', '#059669', '#2563eb', '#d97706'];
+    const COL_WIDTH_PX = { sm: 68, md: 108, lg: 158 };
+    const FONT_SIZE_PX = { sm: '12px', md: '14px', lg: '17px' };
 
     const SUB_TABS = {
       report: [
@@ -905,14 +977,18 @@
     let currentMainTab = 'report';
     let currentSubTab = { report: 'overview', accounts: 'all', records: 'bank' };
     let privacyMode = false;
+    let accountSortMode = false;
     let assistantActionTarget = null;
+
+    // 記事本狀態
+    let activeSheetIdx = 0;
+    let selectedCell = { r: 0, c: 0 };
 
     const nowDate = new Date();
     let calYear = nowDate.getFullYear();
     let calMonth = nowDate.getMonth();
 
     let editingTradeId = null, editingCashId = null, editingAccountId = null, editingRecId = null;
-    let selectedTradeTags = [];
 
     let state = {
       settings: { usdRate: 7.80 },
@@ -922,9 +998,21 @@
       accounts: [],
       trades: [],
       cashFlows: [],
-      recurring: []
+      recurring: [],
+      noteSheets: []
     };
     let charts = {};
+
+    function createDefaultSheet(name = '記事表 1') {
+      return {
+        id: 'sheet_' + Date.now() + Math.floor(Math.random() * 1000),
+        name,
+        rows: 8,
+        cols: 4,
+        colWidths: ['md', 'md', 'md', 'md'],
+        cells: {} // key: "r_c" -> { t: '', bg: '', fg: '', fs: 'md' }
+      };
+    }
 
     function generateAppIcon() {
       try {
@@ -961,7 +1049,7 @@
 
     document.addEventListener('DOMContentLoaded', () => {
       generateAppIcon();
-      applyTheme(localStorage.getItem(THEME_KEY) || localStorage.getItem('tradeflow_theme_v4') || 'light');
+      applyTheme(localStorage.getItem(THEME_KEY) || localStorage.getItem('tradeflow_theme_v5') || localStorage.getItem('tradeflow_theme_v4') || 'light');
 
       const today = getTodayStr();
       document.getElementById('in-trade-date').value = today;
@@ -970,15 +1058,20 @@
       loadAndMigrateState();
       if (state.accounts.length === 0) {
         state.accounts = [
-          { id: 'acc_bank_1', name: '主力儲蓄銀行', type: 'bank', currency: 'HKD', initialBalance: 50000, creditLimit: 0, dueDate: '', archived: false },
-          { id: 'acc_broker_1', name: '交易券商戶口', type: 'broker', currency: 'USD', initialBalance: 0, creditLimit: 0, dueDate: '', archived: false },
-          { id: 'acc_cc_1', name: '常用信用卡', type: 'credit', currency: 'HKD', initialBalance: 0, creditLimit: 50000, dueDate: '每月 20 號', archived: false }
+          { id: 'acc_bank_1', name: '主力儲蓄銀行', type: 'bank', currency: 'HKD', initialBalance: 50000, creditLimit: 0, dueDate: '', last4: '', archived: false },
+          { id: 'acc_broker_1', name: '交易券商戶口', type: 'broker', currency: 'USD', initialBalance: 0, creditLimit: 0, dueDate: '', last4: '', archived: false },
+          { id: 'acc_cc_1', name: '渣打信用卡', type: 'credit', currency: 'HKD', initialBalance: 0, creditLimit: 50000, dueDate: '每月 20 號', last4: '1234', archived: false }
         ];
+        saveState();
+      }
+      if (!state.noteSheets || state.noteSheets.length === 0) {
+        state.noteSheets = [createDefaultSheet('記事表 1')];
         saveState();
       }
 
       processRecurringItems();
       document.getElementById('in-usd-rate').value = state.settings.usdRate;
+      initNotePalettes();
       checkBackupReminder();
       renderSubTabs();
       applySubTabVisibility();
@@ -1028,7 +1121,7 @@
     }
 
     function loadAndMigrateState() {
-      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('tradeflow_v4') || localStorage.getItem('asset_tracker_pro_v3');
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('tradeflow_v5') || localStorage.getItem('tradeflow_v4') || localStorage.getItem('asset_tracker_pro_v3');
       if (raw) {
         try {
           const parsed = JSON.parse(raw);
@@ -1037,10 +1130,11 @@
             state.categories = Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : [...DEFAULT_CATEGORIES];
             state.budgets = parsed.budgets || {};
             state.presets = parsed.presets || [];
-            state.accounts = parsed.accounts.map(a => ({ ...a, currency: a.currency || 'HKD', archived: Boolean(a.archived), dueDate: a.dueDate || '' }));
-            state.trades = (parsed.trades || []).map(t => ({ ...t, tags: Array.isArray(t.tags) ? t.tags : [] }));
+            state.accounts = parsed.accounts.map(a => ({ ...a, currency: a.currency || 'HKD', archived: Boolean(a.archived), dueDate: a.dueDate || '', last4: a.last4 || '' }));
+            state.trades = parsed.trades || [];
             state.cashFlows = (parsed.cashFlows || []).map(c => ({ ...c, toAmount: c.toAmount !== undefined ? c.toAmount : c.amount }));
             state.recurring = parsed.recurring || [];
+            state.noteSheets = Array.isArray(parsed.noteSheets) && parsed.noteSheets.length ? parsed.noteSheets : [createDefaultSheet('記事表 1')];
           }
         } catch (e) {}
       }
@@ -1053,17 +1147,21 @@
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    // 主動式財務助理提醒掃描
+    // 戶口顯示名稱（信用卡自動以 "名稱 (1234)" 顯示）
+    function getAccDisplayName(acc) {
+      if (!acc) return '未知戶口';
+      if (acc.type === 'credit' && acc.last4) return `${acc.name} (${acc.last4})`;
+      return acc.name;
+    }
+
     function updateAssistantBanner() {
       const banner = document.getElementById('assistant-banner');
       const textEl = document.getElementById('assistant-banner-text');
       const todayMs = new Date(getTodayStr() + 'T00:00:00').getTime();
 
-      // 1. 檢查超過 2 日的 In-Transit 款項
       const overdueTransit = state.cashFlows.filter(c => {
         if (c.status !== 'IN_TRANSIT') return false;
-        const diffDays = (todayMs - new Date(c.date + 'T00:00:00').getTime()) / (1000 * 60 * 60 * 24);
-        return diffDays >= 2;
+        return (todayMs - new Date(c.date + 'T00:00:00').getTime()) / (1000 * 60 * 60 * 24) >= 2;
       });
       if (overdueTransit.length > 0) {
         textEl.textContent = `🔔 助理提醒：有 ${overdueTransit.length} 筆 In-Transit 退款已逾 2 日，請確認是否已入賬`;
@@ -1072,7 +1170,6 @@
         return;
       }
 
-      // 2. 檢查未來 5 天內即將扣款的週期費用
       const upcomingRec = state.recurring.filter(r => {
         if (!r.active) return false;
         const diffDays = (new Date(r.nextDate + 'T00:00:00').getTime() - todayMs) / (1000 * 60 * 60 * 24);
@@ -1084,7 +1181,6 @@
         banner.classList.remove('hidden');
         return;
       }
-
       banner.classList.add('hidden');
     }
 
@@ -1095,8 +1191,7 @@
     }
 
     function checkBackupReminder() {
-      const hasData = state.trades.length > 0 || state.cashFlows.length > 0;
-      if (!hasData) return;
+      if (state.trades.length === 0 && state.cashFlows.length === 0) return;
       const lastTs = parseInt(localStorage.getItem(BACKUP_TS_KEY) || '0', 10);
       const daysSince = lastTs ? Math.floor((Date.now() - lastTs) / (1000 * 60 * 60 * 24)) : 999;
       const banner = document.getElementById('backup-banner');
@@ -1119,7 +1214,8 @@
       applyTheme(next);
       localStorage.setItem(THEME_KEY, next);
       renderCharts();
-      if (currentSubTab.report === 'yearly') renderYearlyReport();
+      if (currentMainTab === 'report' && currentSubTab.report === 'yearly') renderYearlyReport();
+      if (currentMainTab === 'notes') renderNoteGrid();
     }
 
     function applyTheme(theme) {
@@ -1144,16 +1240,29 @@
     function switchMainTab(mainId) {
       currentMainTab = mainId;
       document.querySelectorAll('.main-tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.main === mainId));
-      document.getElementById('view-report').classList.toggle('hidden', mainId !== 'report');
-      document.getElementById('view-accounts').classList.toggle('hidden', mainId !== 'accounts');
-      document.getElementById('view-records').classList.toggle('hidden', mainId !== 'records');
+      ['report', 'accounts', 'records', 'notes'].forEach(id => {
+        document.getElementById(`view-${id}`).classList.toggle('hidden', mainId !== id);
+      });
+      document.getElementById('fab-btn').classList.toggle('hidden', mainId === 'notes');
       renderSubTabs();
       applySubTabVisibility();
       if (mainId === 'records') renderRecordsSections();
+      if (mainId === 'notes') renderNoteGrid();
     }
 
     function renderSubTabs() {
       const container = document.getElementById('sub-tabs-container');
+      if (currentMainTab === 'notes') {
+        const sheetsHtml = state.noteSheets.map((s, idx) => `
+          <button class="sub-tab-btn ${idx === activeSheetIdx ? 'active' : ''}" onclick="switchNoteSheet(${idx})">${s.name}</button>
+        `).join('');
+        const addBtn = state.noteSheets.length < 5
+          ? `<button class="sub-tab-btn" style="color:var(--accent); border-style:dashed;" onclick="addNoteSheet()">＋ 新分頁</button>`
+          : '';
+        container.innerHTML = sheetsHtml + addBtn;
+        return;
+      }
+
       const list = SUB_TABS[currentMainTab];
       const activeSub = currentSubTab[currentMainTab];
       container.innerHTML = list.map(item => `
@@ -1169,6 +1278,7 @@
     }
 
     function applySubTabVisibility() {
+      if (currentMainTab === 'notes') return;
       document.querySelectorAll('.sub-view').forEach(el => el.classList.add('hidden'));
       const target = document.getElementById(`sub-${currentMainTab}-${currentSubTab[currentMainTab]}`);
       if (target) target.classList.remove('hidden');
@@ -1184,9 +1294,226 @@
       }
     }
 
-    // Modal 控制
+    // ==================== 20x20 網格記事本邏輯 ====================
+    function initNotePalettes() {
+      document.getElementById('note-bg-palette').innerHTML = NOTE_BG_COLORS.map(c => `
+        <button type="button" class="color-dot" style="background:${c || 'transparent'};" onclick="setCellBg('${c}')" title="${c ? '背景色' : '清除底色'}">${c ? '' : '✕'}</button>
+      `).join('');
+      document.getElementById('note-fg-palette').innerHTML = NOTE_FG_COLORS.map(c => `
+        <button type="button" class="color-dot" style="background:${c || 'var(--bg-surface-2)'}; color:${c ? '#fff' : 'var(--text-main)'};" onclick="setCellFg('${c}')" title="${c ? '字色' : '預設字色'}">${c ? '' : 'A'}</button>
+      `).join('');
+    }
+
+    function getCurrentSheet() {
+      if (activeSheetIdx >= state.noteSheets.length) activeSheetIdx = 0;
+      return state.noteSheets[activeSheetIdx];
+    }
+
+    function switchNoteSheet(idx) {
+      activeSheetIdx = idx;
+      selectedCell = { r: 0, c: 0 };
+      renderSubTabs();
+      renderNoteGrid();
+    }
+
+    function addNoteSheet() {
+      if (state.noteSheets.length >= 5) return;
+      const name = prompt('請輸入新分頁名稱：', `記事表 ${state.noteSheets.length + 1}`);
+      if (!name || !name.trim()) return;
+      state.noteSheets.push(createDefaultSheet(name.trim()));
+      activeSheetIdx = state.noteSheets.length - 1;
+      selectedCell = { r: 0, c: 0 };
+      saveState(); renderSubTabs(); renderNoteGrid();
+    }
+
+    function renameCurrentSheet() {
+      const sheet = getCurrentSheet();
+      const name = prompt('修改分頁名稱：', sheet.name);
+      if (!name || !name.trim()) return;
+      sheet.name = name.trim();
+      saveState(); renderSubTabs();
+    }
+
+    function deleteCurrentSheet() {
+      if (state.noteSheets.length <= 1) { alert('至少需保留一張記事表。'); return; }
+      const sheet = getCurrentSheet();
+      if (!confirm(`確定刪除「${sheet.name}」嗎？`)) return;
+      state.noteSheets.splice(activeSheetIdx, 1);
+      activeSheetIdx = Math.max(0, activeSheetIdx - 1);
+      selectedCell = { r: 0, c: 0 };
+      saveState(); renderSubTabs(); renderNoteGrid();
+    }
+
+    function modGridSize(type, delta) {
+      const sheet = getCurrentSheet();
+      if (type === 'row') {
+        sheet.rows = Math.max(1, Math.min(20, sheet.rows + delta));
+        if (selectedCell.r >= sheet.rows) selectedCell.r = sheet.rows - 1;
+      } else {
+        sheet.cols = Math.max(1, Math.min(20, sheet.cols + delta));
+        while (sheet.colWidths.length < sheet.cols) sheet.colWidths.push('md');
+        if (selectedCell.c >= sheet.cols) selectedCell.c = sheet.cols - 1;
+      }
+      saveState(); renderNoteGrid();
+    }
+
+    function getCellData(sheet, r, c) {
+      const key = `${r}_${c}`;
+      if (!sheet.cells[key]) sheet.cells[key] = { t: '', bg: '', fg: '', fs: 'md' };
+      return sheet.cells[key];
+    }
+
+    function selectGridCell(r, c) {
+      selectedCell = { r, c };
+      document.querySelectorAll('.note-table td.selected-cell').forEach(el => el.classList.remove('selected-cell'));
+      const td = document.getElementById(`cell-td-${r}-${c}`);
+      if (td) td.classList.add('selected-cell');
+      updateNoteToolbarActiveState();
+    }
+
+    function updateNoteToolbarActiveState() {
+      const sheet = getCurrentSheet();
+      const cell = getCellData(sheet, selectedCell.r, selectedCell.c);
+      const cw = sheet.colWidths[selectedCell.c] || 'md';
+      ['sm', 'md', 'lg'].forEach(sz => {
+        document.getElementById(`btn-fs-${sz}`).classList.toggle('active', (cell.fs || 'md') === sz);
+        document.getElementById(`btn-cw-${sz}`).classList.toggle('active', cw === sz);
+      });
+    }
+
+    function setCellBg(color) {
+      const sheet = getCurrentSheet();
+      getCellData(sheet, selectedCell.r, selectedCell.c).bg = color;
+      saveState(); renderNoteGrid();
+    }
+
+    function setCellFg(color) {
+      const sheet = getCurrentSheet();
+      getCellData(sheet, selectedCell.r, selectedCell.c).fg = color;
+      saveState(); renderNoteGrid();
+    }
+
+    function setCellFontSize(sz) {
+      const sheet = getCurrentSheet();
+      getCellData(sheet, selectedCell.r, selectedCell.c).fs = sz;
+      saveState(); renderNoteGrid();
+    }
+
+    function setColWidth(sz) {
+      const sheet = getCurrentSheet();
+      sheet.colWidths[selectedCell.c] = sz;
+      saveState(); renderNoteGrid();
+    }
+
+    function onCellInput(r, c, el) {
+      const sheet = getCurrentSheet();
+      getCellData(sheet, r, c).t = el.innerText;
+      saveState();
+    }
+
+    function colIndexToLetter(idx) {
+      return String.fromCharCode(65 + idx);
+    }
+
+    function renderNoteGrid() {
+      const sheet = getCurrentSheet();
+      const table = document.getElementById('note-grid-table');
+      let html = '<thead><tr><th style="width:28px;">#</th>';
+      for (let c = 0; c < sheet.cols; c++) {
+        const w = COL_WIDTH_PX[sheet.colWidths[c] || 'md'] || 108;
+        html += `<th style="width:${w}px;">${colIndexToLetter(c)}</th>`;
+      }
+      html += '</tr></thead><tbody>';
+
+      for (let r = 0; r < sheet.rows; r++) {
+        html += `<tr><th>${r + 1}</th>`;
+        for (let c = 0; c < sheet.cols; c++) {
+          const cell = sheet.cells[`${r}_${c}`] || { t: '', bg: '', fg: '', fs: 'md' };
+          const isSel = selectedCell.r === r && selectedCell.c === c;
+          // 深色模式防呆：若該格有淺色自訂背景且未指定字色，強制用深色字體保持清晰
+          const fgStyle = cell.fg ? cell.fg : (cell.bg ? '#0f172a' : 'var(--text-main)');
+          const bgStyle = cell.bg ? `background-color:${cell.bg};` : '';
+          const fsStyle = `font-size:${FONT_SIZE_PX[cell.fs || 'md']};`;
+          const safeText = (cell.t || '').replace(/</g, '<').replace(/>/g, '>');
+          html += `
+            <td id="cell-td-${r}-${c}" class="${isSel ? 'selected-cell' : ''}" style="${bgStyle}" onclick="selectGridCell(${r},${c})">
+              <div class="grid-cell-edit" contenteditable="true" style="color:${fgStyle}; ${fsStyle}"
+                   onfocus="selectGridCell(${r},${c})"
+                   oninput="onCellInput(${r},${c},this)">${safeText}</div>
+            </td>`;
+        }
+        html += '</tr>';
+      }
+      html += '</tbody>';
+      table.innerHTML = html;
+      document.getElementById('note-grid-info').textContent = `${sheet.rows} 行 × ${sheet.cols} 列（上限 20×20）`;
+      updateNoteToolbarActiveState();
+    }
+
+    // ==================== 戶口自由拖拉與排序 ====================
+    function toggleAccountSortMode() {
+      accountSortMode = !accountSortMode;
+      const btn = document.getElementById('btn-sort-accounts');
+      btn.textContent = accountSortMode ? '✓ 完成排序' : '↕️ 排序';
+      btn.style.background = accountSortMode ? 'var(--profit)' : '';
+      btn.style.color = accountSortMode ? '#fff' : '';
+      renderAccountCards(computeAccountStats());
+    }
+
+    function moveAccountOrder(accId, direction) {
+      const activeIds = state.accounts.filter(a => !a.archived).map(a => a.id);
+      const pos = activeIds.indexOf(accId);
+      const targetPos = pos + direction;
+      if (pos === -1 || targetPos < 0 || targetPos >= activeIds.length) return;
+
+      const idxA = state.accounts.findIndex(a => a.id === activeIds[pos]);
+      const idxB = state.accounts.findIndex(a => a.id === activeIds[targetPos]);
+      [state.accounts[idxA], state.accounts[idxB]] = [state.accounts[idxB], state.accounts[idxA]];
+      saveState();
+      refreshAll();
+    }
+
+    // 手指觸控長按拖拉支援 (iOS Safari 專用)
+    let touchDragAccId = null;
+    function onHandleTouchStart(e, accId) {
+      touchDragAccId = accId;
+      const card = document.getElementById(`acc-card-${accId}`);
+      if (card) card.classList.add('dragging');
+    }
+    function onHandleTouchMove(e) {
+      if (!touchDragAccId) return;
+      e.preventDefault();
+      const touchY = e.touches[0].clientY;
+      const cards = Array.from(document.querySelectorAll('#accounts-all-container .account-card'));
+      for (const c of cards) {
+        const otherId = c.dataset.accId;
+        if (!otherId || otherId === touchDragAccId) continue;
+        const rect = c.getBoundingClientRect();
+        if (touchY > rect.top && touchY < rect.bottom) {
+          const idxA = state.accounts.findIndex(a => a.id === touchDragAccId);
+          const idxB = state.accounts.findIndex(a => a.id === otherId);
+          if (idxA !== -1 && idxB !== -1) {
+            [state.accounts[idxA], state.accounts[idxB]] = [state.accounts[idxB], state.accounts[idxA]];
+            saveState();
+            renderAccountCards(computeAccountStats());
+            const movedCard = document.getElementById(`acc-card-${touchDragAccId}`);
+            if (movedCard) movedCard.classList.add('dragging');
+          }
+          break;
+        }
+      }
+    }
+    function onHandleTouchEnd() {
+      if (!touchDragAccId) return;
+      const card = document.getElementById(`acc-card-${touchDragAccId}`);
+      if (card) card.classList.remove('dragging');
+      touchDragAccId = null;
+      refreshAll();
+    }
+
+    // ==================== Modal 與表單控制 ====================
     function hideAllModalForms() {
-      ['trade', 'cash', 'account', 'backup', 'recurring', 'calc', 'preset'].forEach(id => {
+      ['trade', 'cash', 'account', 'backup', 'recurring', 'preset'].forEach(id => {
         document.getElementById(`form-${id}`).classList.add('hidden');
       });
     }
@@ -1199,7 +1526,7 @@
       document.getElementById('modal-sheet-tabs').classList.remove('hidden');
       populateAccountDropdowns();
       populateCategoryDropdowns();
-      renderTradeTagPicker();
+      renderRecentSymbols();
       renderSettingsCategories();
       switchSheetTab(sheet);
       document.getElementById('modal-backdrop').classList.add('open');
@@ -1210,11 +1537,7 @@
       document.getElementById('modal-sheet-tabs').classList.add('hidden');
       populateAccountDropdowns();
       populateCategoryDropdowns();
-      if (type === 'calc') {
-        document.getElementById('modal-title').textContent = '🧮 交易倉位計算機';
-        document.getElementById('form-calc').classList.remove('hidden');
-        runPositionCalc();
-      } else if (type === 'preset') {
+      if (type === 'preset') {
         document.getElementById('modal-title').textContent = '⚡ 管理一鍵常用記帳模板';
         document.getElementById('form-preset').classList.remove('hidden');
         renderManagePresetsList();
@@ -1265,7 +1588,6 @@
       document.getElementById('btn-submit-cash').textContent = '儲存紀錄';
       document.getElementById('btn-submit-acc').textContent = '建立戶口';
 
-      selectedTradeTags = [];
       document.getElementById('in-trade-date').value = today;
       document.getElementById('in-trade-symbol').value = '';
       document.getElementById('in-trade-gross').value = '';
@@ -1283,6 +1605,7 @@
       document.getElementById('in-acc-currency').value = 'HKD';
       document.getElementById('in-acc-type').value = 'bank';
       document.getElementById('in-acc-init').value = '0';
+      document.getElementById('in-acc-last4').value = '';
       document.getElementById('in-acc-limit').value = '50000';
       document.getElementById('in-acc-due').value = '';
       toggleCreditFields();
@@ -1297,28 +1620,15 @@
       document.getElementById(`form-${sheet}`).classList.remove('hidden');
     }
 
-    // 交易標籤選取器
-    function renderTradeTagPicker() {
-      document.getElementById('trade-tag-picker').innerHTML = TRADE_TAGS.map(tag => `
-        <button type="button" class="tag-pill ${selectedTradeTags.includes(tag) ? 'selected' : ''}" onclick="toggleTradeTag('${tag}')">${tag}</button>
-      `).join('');
-    }
-    function toggleTradeTag(tag) {
-      if (selectedTradeTags.includes(tag)) selectedTradeTags = selectedTradeTags.filter(t => t !== tag);
-      else selectedTradeTags.push(tag);
-      renderTradeTagPicker();
-    }
-
-    // 倉位計算機邏輯
-    function runPositionCalc() {
-      const eq = parseFloat(document.getElementById('calc-equity').value) || 0;
-      const pct = parseFloat(document.getElementById('calc-risk-pct').value) || 0;
-      const sl = parseFloat(document.getElementById('calc-sl').value) || 0;
-      const pipVal = parseFloat(document.getElementById('calc-pip-val').value) || 0;
-      const riskAmt = eq * (pct / 100);
-      const size = (sl > 0 && pipVal > 0) ? (riskAmt / (sl * pipVal)) : 0;
-      document.getElementById('calc-res-risk').textContent = `$${riskAmt.toFixed(2)}`;
-      document.getElementById('calc-res-size').textContent = `${size.toFixed(2)} 手 / 單位`;
+    // 最近交易品種快捷鍵
+    function renderRecentSymbols() {
+      const box = document.getElementById('recent-symbols-bar');
+      const seen = [];
+      for (let i = state.trades.length - 1; i >= 0 && seen.length < 4; i--) {
+        const sym = state.trades[i].symbol;
+        if (sym && !seen.includes(sym)) seen.push(sym);
+      }
+      box.innerHTML = seen.map(s => `<button type="button" class="sym-chip" onclick="document.getElementById('in-trade-symbol').value='${s}'">${s}</button>`).join('');
     }
 
     // 自訂種類與預算管理
@@ -1362,14 +1672,12 @@
     function saveCategoryBudget() {
       const cat = document.getElementById('in-budget-cat').value;
       const amt = parseFloat(document.getElementById('in-budget-amt').value) || 0;
-      if (amt <= 0) delete state.budgets[cat];
-      else state.budgets[cat] = amt;
+      if (amt <= 0) delete state.budgets[cat]; else state.budgets[cat] = amt;
       document.getElementById('in-budget-amt').value = '';
       saveState(); refreshAll();
       alert(`✅ 已更新「${cat}」每月預算上限`);
     }
 
-    // 一鍵常用模板管理
     function submitPreset(e) {
       e.preventDefault();
       state.presets.push({
@@ -1393,7 +1701,7 @@
       const p = state.presets.find(x => x.id === id);
       if (!p) return;
       const acc = getAcc(p.accountId);
-      if (!confirm(`⚡ 一鍵入賬：${p.name} (${fmt(p.amount, acc ? acc.currency : 'HKD')} · ${acc ? acc.name : ''})？`)) return;
+      if (!confirm(`⚡ 一鍵入賬：${p.name} (${fmt(p.amount, acc ? acc.currency : 'HKD')} · ${getAccDisplayName(acc)})？`)) return;
       state.cashFlows.push({
         id: Date.now(), date: getTodayStr(), mode: 'expense', category: p.category,
         amount: p.amount, toAmount: p.amount, fromAccId: p.accountId, toAccId: null,
@@ -1422,11 +1730,11 @@
       const activeAccs = state.accounts.filter(a => !a.archived);
       const brokers = activeAccs.filter(a => a.type === 'broker');
       const targetBrokers = brokers.length > 0 ? brokers : activeAccs;
-      document.getElementById('in-trade-acc').innerHTML = targetBrokers.map(a => `<option value="${a.id}">${a.name} (${a.currency})</option>`).join('');
+      document.getElementById('in-trade-acc').innerHTML = targetBrokers.map(a => `<option value="${a.id}">${getAccDisplayName(a)} (${a.currency})</option>`).join('');
 
       const allOpts = activeAccs.map(a => {
         const tag = a.type === 'bank' ? '銀行' : (a.type === 'broker' ? '券商' : '信用卡');
-        return `<option value="${a.id}">[${tag}] ${a.name} (${a.currency})</option>`;
+        return `<option value="${a.id}">[${tag}] ${getAccDisplayName(a)} (${a.currency})</option>`;
       }).join('');
 
       ['in-cash-from', 'in-cash-to', 'in-rec-acc', 'in-pre-acc'].forEach(id => {
@@ -1513,7 +1821,6 @@
       const t = state.trades.find(x => x.id === id);
       if (!t) return;
       editingTradeId = id;
-      selectedTradeTags = [...(t.tags || [])];
       openModal('trade', true);
       document.getElementById('modal-title').textContent = '編輯投資紀錄';
       document.getElementById('btn-submit-trade').textContent = '更新投資紀錄';
@@ -1523,7 +1830,6 @@
       document.getElementById('in-trade-gross').value = t.gross;
       document.getElementById('in-trade-fee').value = t.fee;
       document.getElementById('in-trade-note').value = t.note || '';
-      renderTradeTagPicker();
     }
 
     function editCashFlow(id) {
@@ -1558,6 +1864,7 @@
       document.getElementById('in-acc-type').value = acc.type;
       toggleCreditFields();
       document.getElementById('in-acc-init').value = acc.type === 'credit' ? Math.abs(acc.initialBalance) : acc.initialBalance;
+      document.getElementById('in-acc-last4').value = acc.last4 || '';
       document.getElementById('in-acc-limit').value = acc.creditLimit || 50000;
       document.getElementById('in-acc-due').value = acc.dueDate || '';
     }
@@ -1576,7 +1883,6 @@
         symbol: document.getElementById('in-trade-symbol').value.trim().toUpperCase(),
         gross: parseFloat(document.getElementById('in-trade-gross').value) || 0,
         fee: Math.abs(parseFloat(document.getElementById('in-trade-fee').value) || 0),
-        tags: [...selectedTradeTags],
         note: document.getElementById('in-trade-note').value.trim()
       };
       payload.net = Number((payload.gross - payload.fee).toFixed(2));
@@ -1623,12 +1929,14 @@
       const type = document.getElementById('in-acc-type').value;
       const rawInit = parseFloat(document.getElementById('in-acc-init').value) || 0;
       const existing = editingAccountId ? getAcc(editingAccountId) : null;
+      const rawLast4 = document.getElementById('in-acc-last4').value.replace(/\D/g, '').slice(0, 4);
       const payload = {
         id: editingAccountId || ('acc_' + Date.now()),
         name: document.getElementById('in-acc-name').value.trim(),
         currency: document.getElementById('in-acc-currency').value,
         type,
         initialBalance: type === 'credit' ? -Math.abs(rawInit) : rawInit,
+        last4: type === 'credit' ? rawLast4 : '',
         creditLimit: type === 'credit' ? Math.abs(parseFloat(document.getElementById('in-acc-limit').value) || 0) : 0,
         dueDate: type === 'credit' ? document.getElementById('in-acc-due').value.trim() : '',
         archived: existing ? existing.archived : false
@@ -1753,7 +2061,7 @@
       let netPnlHKD = 0, totalFeesHKD = 0, winCount = 0, lossCount = 0, grossWinHKD = 0, grossLossHKD = 0;
       let runPnl = 0, peakPnl = 0, maxDD = 0;
       let curWinStreak = 0, maxWinStreak = 0, curLossStreak = 0, maxLossStreak = 0;
-      const symbolMap = {}, tagMap = {};
+      const symbolMap = {};
 
       state.trades.forEach(t => {
         const acc = getAcc(t.accountId);
@@ -1764,12 +2072,6 @@
         netPnlHKD += netH; totalFeesHKD += feeH;
         if (!symbolMap[t.symbol]) symbolMap[t.symbol] = { count: 0, wins: 0, net: 0 };
         symbolMap[t.symbol].count++; symbolMap[t.symbol].net += netH;
-
-        (t.tags || []).forEach(tg => {
-          if (!tagMap[tg]) tagMap[tg] = { count: 0, wins: 0, net: 0 };
-          tagMap[tg].count++; tagMap[tg].net += netH;
-          if (netH > 0) tagMap[tg].wins++;
-        });
 
         if (netH > 0) {
           winCount++; grossWinHKD += netH; symbolMap[t.symbol].wins++;
@@ -1822,12 +2124,6 @@
         ? symEntries.map(([sym, d]) => `<tr><td><strong>${sym}</strong></td><td>${d.count}</td><td>${((d.wins / d.count) * 100).toFixed(0)}%</td><td class="${d.net >= 0 ? 'text-profit' : 'text-loss'}"><strong>${d.net >= 0 && !privacyMode ? '+' : ''}${fmt(d.net, 'HKD')}</strong></td></tr>`).join('')
         : `<tr><td colspan="4" style="text-align:center; color:var(--text-muted); padding:14px;">尚無交易紀錄</td></tr>`;
 
-      const tagBody = document.getElementById('tag-stats-body');
-      const tagEntries = Object.entries(tagMap).sort((a, b) => b[1].net - a[1].net);
-      tagBody.innerHTML = tagEntries.length
-        ? tagEntries.map(([tg, d]) => `<tr><td><strong>${tg}</strong></td><td>${d.count}</td><td>${((d.wins / d.count) * 100).toFixed(0)}%</td><td class="${d.net >= 0 ? 'text-profit' : 'text-loss'}"><strong>${d.net >= 0 && !privacyMode ? '+' : ''}${fmt(d.net, 'HKD')}</strong></td></tr>`).join('')
-        : `<tr><td colspan="4" style="text-align:center; color:var(--text-muted); padding:14px;">尚未標記任何交易標籤</td></tr>`;
-
       renderBudgetBars();
       renderAccountCards(statsMap);
       renderRecordsSections();
@@ -1839,7 +2135,6 @@
       }
     }
 
-    // 渲染本月分類預算進度條
     function renderBudgetBars() {
       const box = document.getElementById('budget-bars-container');
       const curMonth = getTodayStr().slice(0, 7);
@@ -1862,32 +2157,26 @@
         const color = spent > limit ? 'var(--loss)' : (pct >= 80 ? 'var(--warning)' : 'var(--profit)');
         return `
           <div class="budget-row">
-            <div class="budget-head">
-              <span>${cat}</span>
-              <span style="color:${color};">${fmt(spent, 'HKD')} / ${fmt(limit, 'HKD')} (${((spent / limit) * 100).toFixed(0)}%)</span>
-            </div>
+            <div class="budget-head"><span>${cat}</span><span style="color:${color};">${fmt(spent, 'HKD')} / ${fmt(limit, 'HKD')} (${((spent / limit) * 100).toFixed(0)}%)</span></div>
             <div class="budget-track"><div class="budget-fill" style="width:${pct}%; background:${color};"></div></div>
           </div>`;
       }).join('');
     }
 
-    // 渲染年度總結報告
     function renderYearlyReport() {
       const yr = document.getElementById('yearly-select').value || String(nowDate.getFullYear());
       const style = getComputedStyle(document.documentElement);
       const gridColor = style.getPropertyValue('--chart-grid').trim();
       const textColor = style.getPropertyValue('--chart-text').trim();
 
-      const mPnl = Array(12).fill(0);
-      const mExp = Array(12).fill(0);
+      const mPnl = Array(12).fill(0), mExp = Array(12).fill(0);
       let yrTradeNet = 0, yrWins = 0, yrTrades = 0, yrExp = 0, yrInc = 0;
 
       state.trades.filter(t => t.date.startsWith(yr)).forEach(t => {
         const mIdx = parseInt(t.date.slice(5, 7), 10) - 1;
         const acc = getAcc(t.accountId);
         const v = toHKD(t.net, acc ? acc.currency : 'HKD');
-        mPnl[mIdx] += v; yrTradeNet += v; yrTrades++;
-        if (v > 0) yrWins++;
+        mPnl[mIdx] += v; yrTradeNet += v; yrTrades++; if (v > 0) yrWins++;
       });
 
       state.cashFlows.filter(c => c.date.startsWith(yr)).forEach(c => {
@@ -1936,8 +2225,7 @@
         const acc = getAcc(item.accountId);
         const hkd = toHKD(item.amount, acc ? acc.currency : 'HKD');
         const monthlyEq = item.frequency === 'weekly' ? (hkd * 52 / 12) : (item.frequency === 'yearly' ? (hkd / 12) : hkd);
-        if (item.mode === 'expense') monthlyExpHKD += monthlyEq;
-        else monthlyIncHKD += monthlyEq;
+        if (item.mode === 'expense') monthlyExpHKD += monthlyEq; else monthlyIncHKD += monthlyEq;
       });
 
       document.getElementById('rec-monthly-exp').textContent = fmt(monthlyExpHKD, 'HKD');
@@ -1964,7 +2252,7 @@
                 ${r.autoPost && r.active ? `<span class="settled-badge" style="font-size:0.62rem;">自動入賬</span>` : ''}
                 ${!r.active ? `<span class="acc-tag tag-credit" style="font-size:0.62rem;">已暫停</span>` : ''}
               </div>
-              <div class="list-sub">下次日期：<strong>${r.nextDate}</strong> · ${acc ? acc.name : '未知戶口'} · ${r.category}</div>
+              <div class="list-sub">下次日期：<strong>${r.nextDate}</strong> · ${getAccDisplayName(acc)} · ${r.category}</div>
               <div style="margin-top:6px;"><button class="post-now-btn" onclick="postRecurringNow(${r.id})">⚡ 立即入賬一次</button></div>
             </div>
             <div class="list-right">
@@ -2027,10 +2315,9 @@
       document.getElementById('cal-detail-list').innerHTML = dayTrades.map(t => {
         const acc = getAcc(t.accountId);
         const curr = acc ? acc.currency : 'HKD';
-        const tagsStr = (t.tags || []).join(' ');
         return `
           <div style="display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px solid var(--bg-surface-2); font-size:0.82rem;">
-            <div><strong>${t.symbol}</strong> <span style="color:var(--accent); font-size:0.7rem;">${tagsStr}</span> <span style="color:var(--text-muted); font-size:0.74rem;">${t.note || ''}</span></div>
+            <div><strong>${t.symbol}</strong> <span style="color:var(--text-muted); font-size:0.74rem;">${t.note || ''}</span></div>
             <strong class="${t.net >= 0 ? 'text-profit' : 'text-loss'}">${t.net >= 0 && !privacyMode ? '+' : ''}${fmt(t.net, curr)}</strong>
           </div>`;
       }).join('');
@@ -2038,9 +2325,18 @@
     }
 
     function renderAccountCards(statsMap) {
-      const renderCard = (acc) => {
+      const renderCard = (acc, showSort) => {
         const st = statsMap[acc.id];
+        const displayName = getAccDisplayName(acc);
         const archBtn = `<button class="action-link" onclick="toggleArchiveAccount('${acc.id}')">${acc.archived ? '復原' : '封存'}</button>`;
+        const sortHeader = showSort ? `
+          <div class="sort-bar">
+            <span class="drag-handle" ontouchstart="onHandleTouchStart(event,'${acc.id}')" ontouchmove="onHandleTouchMove(event)" ontouchend="onHandleTouchEnd()">☰ 按住上下拖拉</span>
+            <div class="sort-arrows">
+              <button class="sort-arrow-btn" onclick="moveAccountOrder('${acc.id}', -1)">↑</button>
+              <button class="sort-arrow-btn" onclick="moveAccountOrder('${acc.id}', 1)">↓</button>
+            </div>
+          </div>` : '';
 
         if (acc.type === 'credit') {
           const currentDebt = st.settledBalance < 0 ? Math.abs(st.settledBalance) : 0;
@@ -2050,9 +2346,10 @@
           const futureDebt = futureBal < 0 ? Math.abs(futureBal) : 0;
 
           return `
-            <div class="account-card credit ${acc.archived ? 'archived' : ''}">
+            <div id="acc-card-${acc.id}" data-acc-id="${acc.id}" class="account-card credit ${acc.archived ? 'archived' : ''}">
+              ${sortHeader}
               <div class="acc-top">
-                <div class="acc-name">${acc.name} <span class="curr-pill">${acc.currency}</span></div>
+                <div class="acc-name">${displayName} <span class="curr-pill">${acc.currency}</span></div>
                 <div style="display:flex; align-items:center; gap:7px;"><button class="action-link" onclick="editAccount('${acc.id}')">編輯</button>${archBtn}</div>
               </div>
               ${acc.dueDate ? `<div style="font-size:0.7rem; color:var(--text-muted); margin-bottom:6px;">📅 截數/還款日：${acc.dueDate}</div>` : ''}
@@ -2076,9 +2373,10 @@
           const isBroker = acc.type === 'broker';
           const hkdNote = acc.currency === 'USD' ? `<span style="font-size:0.72rem; color:var(--text-muted); margin-left:6px;">(≈ ${fmt(toHKD(st.settledBalance, 'USD'), 'HKD')})</span>` : '';
           return `
-            <div class="account-card ${acc.type} ${acc.archived ? 'archived' : ''}">
+            <div id="acc-card-${acc.id}" data-acc-id="${acc.id}" class="account-card ${acc.type} ${acc.archived ? 'archived' : ''}">
+              ${sortHeader}
               <div class="acc-top">
-                <div class="acc-name">${acc.name} <span class="curr-pill">${acc.currency}</span></div>
+                <div class="acc-name">${displayName} <span class="curr-pill">${acc.currency}</span></div>
                 <div style="display:flex; align-items:center; gap:7px;">
                   <span class="acc-tag ${isBroker ? 'tag-broker' : 'tag-bank'}">${isBroker ? '券商' : '銀行'}</span>
                   <button class="action-link" onclick="editAccount('${acc.id}')">編輯</button>${archBtn}
@@ -2093,10 +2391,10 @@
 
       const active = state.accounts.filter(a => !a.archived);
       const archived = state.accounts.filter(a => a.archived);
-      document.getElementById('accounts-all-container').innerHTML = active.length ? active.map(renderCard).join('') : `<div class="empty-state">尚無活躍戶口</div>`;
+      document.getElementById('accounts-all-container').innerHTML = active.length ? active.map(a => renderCard(a, accountSortMode)).join('') : `<div class="empty-state">尚無活躍戶口</div>`;
       const credits = active.filter(a => a.type === 'credit');
-      document.getElementById('accounts-credit-container').innerHTML = credits.length ? credits.map(renderCard).join('') : `<div class="empty-state">尚無活躍信用卡</div>`;
-      document.getElementById('accounts-archived-container').innerHTML = archived.length ? archived.map(renderCard).join('') : `<div class="empty-state">尚無已封存戶口</div>`;
+      document.getElementById('accounts-credit-container').innerHTML = credits.length ? credits.map(a => renderCard(a, false)).join('') : `<div class="empty-state">尚無活躍信用卡</div>`;
+      document.getElementById('accounts-archived-container').innerHTML = archived.length ? archived.map(a => renderCard(a, false)).join('') : `<div class="empty-state">尚無已封存戶口</div>`;
     }
 
     function renderRecordsSections() {
@@ -2114,7 +2412,9 @@
 
         const fromAcc = cf.fromAccId ? getAcc(cf.fromAccId) : null;
         const toAcc = cf.toAccId ? getAcc(cf.toAccId) : null;
-        const searchStr = `${cf.category} ${cf.note || ''} ${fromAcc?.name || ''} ${toAcc?.name || ''}`.toLowerCase();
+        const fromName = fromAcc ? getAccDisplayName(fromAcc) : '外部';
+        const toName = toAcc ? getAccDisplayName(toAcc) : '外部';
+        const searchStr = `${cf.category} ${cf.note || ''} ${fromName} ${toName}`.toLowerCase();
         if (q && !searchStr.includes(q)) return;
 
         const isTransit = cf.status === 'IN_TRANSIT';
@@ -2123,14 +2423,14 @@
           let title = '', signedVal = 0, colorClass = '';
           if (cf.mode === 'transfer') {
             const dirTag = perspective === 'OUT' ? '[轉出]' : '[轉入]';
-            title = `${dirTag} ${fromAcc ? fromAcc.name : '外部'} ➔ ${toAcc ? toAcc.name : '外部'}`;
+            title = `${dirTag} ${fromName} ➔ ${toName}`;
             signedVal = perspective === 'OUT' ? -cf.amount : (cf.toAmount ?? cf.amount);
             colorClass = perspective === 'OUT' ? 'text-loss' : 'text-profit';
           } else if (cf.mode === 'expense') {
-            title = `${cf.category} · ${fromAcc ? fromAcc.name : ''}`;
+            title = `${cf.category} · ${fromName}`;
             signedVal = -cf.amount; colorClass = 'text-loss';
           } else {
-            title = `${cf.category} · ${toAcc ? toAcc.name : ''}`;
+            title = `${cf.category} · ${toName}`;
             signedVal = cf.toAmount ?? cf.amount; colorClass = 'text-profit';
           }
 
@@ -2177,8 +2477,8 @@
         if (cFilter !== 'ALL' && cFilter !== '投資損益') return;
         if (sFilter === 'IN_TRANSIT') return;
         const acc = getAcc(t.accountId);
-        const tagsStr = (t.tags || []).join(' ');
-        const searchStr = `${t.symbol} ${tagsStr} ${t.note || ''} ${acc?.name || ''} 投資損益`.toLowerCase();
+        const accName = getAccDisplayName(acc);
+        const searchStr = `${t.symbol} ${t.note || ''} ${accName} 投資損益`.toLowerCase();
         if (q && !searchStr.includes(q)) return;
 
         const curr = acc ? acc.currency : 'HKD';
@@ -2189,9 +2489,9 @@
               <div class="list-left">
                 <div class="list-title">
                   <span>${t.symbol}</span><span class="acc-tag tag-broker" style="font-size:0.64rem;">投資損益</span>
-                  <span style="font-size:0.7rem; color:var(--text-muted);">${acc ? acc.name : ''}</span>
+                  <span style="font-size:0.7rem; color:var(--text-muted);">${accName}</span>
                 </div>
-                <div class="list-sub">${t.date} · 毛利 ${fmt(t.gross, curr)} / 費 ${fmt(t.fee, curr)}${tagsStr ? ' · <span style="color:var(--accent);">' + tagsStr + '</span>' : ''}${t.note ? ' · ' + t.note : ''}</div>
+                <div class="list-sub">${t.date} · 毛利 ${fmt(t.gross, curr)} / 費 ${fmt(t.fee, curr)}${t.note ? ' · ' + t.note : ''}</div>
               </div>
               <div class="list-right">
                 <div class="list-amount ${t.net >= 0 ? 'text-profit' : 'text-loss'}">${t.net >= 0 && !privacyMode ? '+' : ''}${fmt(t.net, curr)}</div>
@@ -2354,26 +2654,26 @@
     }
 
     function exportJSON() {
-      const payload = { version: '5.0', exportedAt: new Date().toISOString(), data: state };
+      const payload = { version: '6.0', exportedAt: new Date().toISOString(), data: state };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url; a.download = `TradeFlow_v5_Backup_${getTodayStr()}.json`; a.click();
+      a.href = url; a.download = `TradeFlow_v6_Backup_${getTodayStr()}.json`; a.click();
       URL.revokeObjectURL(url);
       localStorage.setItem(BACKUP_TS_KEY, String(Date.now()));
       checkBackupReminder();
     }
 
     function exportCSV() {
-      const lines = ['類別,日期,種類/品種,轉出戶口,轉入/所屬戶口,轉出/毛額,目標入賬,手續費,淨額,狀態,標籤,備註'];
+      const lines = ['類別,日期,種類/品種,轉出戶口,轉入/所屬戶口,轉出/毛額,目標入賬,手續費,淨額,狀態,備註'];
       state.cashFlows.forEach(c => {
-        const f = c.fromAccId ? (getAcc(c.fromAccId)?.name || '未知') : '-';
-        const t = c.toAccId ? (getAcc(c.toAccId)?.name || '未知') : '-';
-        lines.push([c.mode, c.date, c.category, f, t, c.amount, c.toAmount ?? c.amount, 0, c.amount, c.status, '-', `"${(c.note || '').replace(/"/g, '""')}"`].join(','));
+        const f = c.fromAccId ? getAccDisplayName(getAcc(c.fromAccId)) : '-';
+        const t = c.toAccId ? getAccDisplayName(getAcc(c.toAccId)) : '-';
+        lines.push([c.mode, c.date, c.category, f, t, c.amount, c.toAmount ?? c.amount, 0, c.amount, c.status, `"${(c.note || '').replace(/"/g, '""')}"`].join(','));
       });
       state.trades.forEach(t => {
-        const a = getAcc(t.accountId)?.name || '未知';
-        lines.push(['TRADE', t.date, t.symbol, '-', a, t.gross, '-', t.fee, t.net, 'SETTLED', `"${(t.tags || []).join(' ')}"`, `"${(t.note || '').replace(/"/g, '""')}"`].join(','));
+        const a = getAccDisplayName(getAcc(t.accountId));
+        lines.push(['TRADE', t.date, t.symbol, '-', a, t.gross, '-', t.fee, t.net, 'SETTLED', `"${(t.note || '').replace(/"/g, '""')}"`].join(','));
       });
       const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
@@ -2397,12 +2697,16 @@
             categories: Array.isArray(d.categories) && d.categories.length ? d.categories : [...DEFAULT_CATEGORIES],
             budgets: d.budgets || {},
             presets: d.presets || [],
-            accounts: d.accounts, trades: d.trades, cashFlows: d.cashFlows, recurring: d.recurring || []
+            accounts: d.accounts.map(a => ({ ...a, last4: a.last4 || '' })),
+            trades: d.trades, cashFlows: d.cashFlows, recurring: d.recurring || [],
+            noteSheets: Array.isArray(d.noteSheets) && d.noteSheets.length ? d.noteSheets : [createDefaultSheet('記事表 1')]
           };
           saveState();
           localStorage.setItem(BACKUP_TS_KEY, String(Date.now()));
           checkBackupReminder();
+          activeSheetIdx = 0;
           refreshAll(); closeModal();
+          if (currentMainTab === 'notes') { renderSubTabs(); renderNoteGrid(); }
           alert('✅ 備份已成功還原！');
         } catch (err) { alert('❌ 匯入失敗：請確認選擇正確的 .json 備份檔。'); }
         event.target.value = '';
@@ -2411,18 +2715,20 @@
     }
 
     function clearAllData() {
-      if (!confirm('警告：將清空所有紀錄與戶口，建議先下載 JSON 備份！確定清空？')) return;
+      if (!confirm('警告：將清空所有紀錄、戶口與記事本，建議先下載 JSON 備份！確定清空？')) return;
       state = {
         settings: { usdRate: 7.80 },
         categories: [...DEFAULT_CATEGORIES],
         budgets: {}, presets: [],
         accounts: [
-          { id: 'acc_bank_1', name: '主力儲蓄銀行', type: 'bank', currency: 'HKD', initialBalance: 0, creditLimit: 0, dueDate: '', archived: false },
-          { id: 'acc_broker_1', name: '交易券商戶口', type: 'broker', currency: 'USD', initialBalance: 0, creditLimit: 0, dueDate: '', archived: false },
-          { id: 'acc_cc_1', name: '常用信用卡', type: 'credit', currency: 'HKD', initialBalance: 0, creditLimit: 50000, dueDate: '', archived: false }
+          { id: 'acc_bank_1', name: '主力儲蓄銀行', type: 'bank', currency: 'HKD', initialBalance: 0, creditLimit: 0, dueDate: '', last4: '', archived: false },
+          { id: 'acc_broker_1', name: '交易券商戶口', type: 'broker', currency: 'USD', initialBalance: 0, creditLimit: 0, dueDate: '', last4: '', archived: false },
+          { id: 'acc_cc_1', name: '渣打信用卡', type: 'credit', currency: 'HKD', initialBalance: 0, creditLimit: 50000, dueDate: '', last4: '1234', archived: false }
         ],
-        trades: [], cashFlows: [], recurring: []
+        trades: [], cashFlows: [], recurring: [],
+        noteSheets: [createDefaultSheet('記事表 1')]
       };
+      activeSheetIdx = 0;
       saveState(); refreshAll(); closeModal();
     }
 
@@ -2437,9 +2743,9 @@
           { id: 402, name: '黑咖啡', accountId: 'acc_cc', amount: 35, category: '餐飲美食' }
         ],
         accounts: [
-          { id: 'acc_hsbc', name: '匯豐儲蓄銀行', type: 'bank', currency: 'HKD', initialBalance: 100000, creditLimit: 0, dueDate: '', archived: false },
-          { id: 'acc_broker', name: '主力交易券商', type: 'broker', currency: 'USD', initialBalance: 0, creditLimit: 0, dueDate: '', archived: false },
-          { id: 'acc_cc', name: '現金回贈信用卡', type: 'credit', currency: 'HKD', initialBalance: 0, creditLimit: 50000, dueDate: '每月 20 號', archived: false }
+          { id: 'acc_hsbc', name: '匯豐儲蓄銀行', type: 'bank', currency: 'HKD', initialBalance: 100000, creditLimit: 0, dueDate: '', last4: '', archived: false },
+          { id: 'acc_broker', name: '主力交易券商', type: 'broker', currency: 'USD', initialBalance: 0, creditLimit: 0, dueDate: '', last4: '', archived: false },
+          { id: 'acc_cc', name: '渣打信用卡', type: 'credit', currency: 'HKD', initialBalance: 0, creditLimit: 50000, dueDate: '每月 20 號', last4: '1234', archived: false }
         ],
         cashFlows: [
           { id: 1, date: '2026-11-02', mode: 'transfer', category: '出入金/轉帳', amount: 15600, toAmount: 2000, fromAccId: 'acc_hsbc', toAccId: 'acc_broker', status: 'SETTLED', note: '銀行轉帳入金 US$2,000' },
@@ -2448,17 +2754,37 @@
           { id: 4, date: '2026-11-18', mode: 'transfer', category: '出入金/轉帳', amount: 300, toAmount: 2340, fromAccId: 'acc_broker', toAccId: 'acc_cc', status: 'IN_TRANSIT', note: '券商獲利出金 US$300 退款至信用卡' }
         ],
         trades: [
-          { id: 101, date: '2026-11-03', accountId: 'acc_broker', symbol: 'XAUUSD', gross: 185, fee: 7, net: 178, tags: ['#按計劃執行'], note: '突破箱體順勢單' },
-          { id: 102, date: '2026-11-05', accountId: 'acc_broker', symbol: 'XAUUSD', gross: -75, fee: 5, net: -80, tags: ['#假突破追單'], note: '假突破嚴格止損' },
-          { id: 103, date: '2026-11-10', accountId: 'acc_broker', symbol: 'HK50F', gross: 240, fee: 10, net: 230, tags: ['#按計劃執行', '#完美回踩'], note: '早盤支撐反彈' },
-          { id: 104, date: '2026-11-13', accountId: 'acc_broker', symbol: 'XAUUSD', gross: -60, fee: 5, net: -65, tags: ['#情緒報復單'], note: '週五尾盤震盪' },
-          { id: 105, date: '2026-11-17', accountId: 'acc_broker', symbol: 'XAUUSD', gross: 360, fee: 12, net: 348, tags: ['#按計劃執行', '#移動止損'], note: '單邊趨勢波段獲利' }
+          { id: 101, date: '2026-11-03', accountId: 'acc_broker', symbol: 'XAUUSD', gross: 185, fee: 7, net: 178, note: '突破箱體順勢單' },
+          { id: 102, date: '2026-11-05', accountId: 'acc_broker', symbol: 'XAUUSD', gross: -75, fee: 5, net: -80, note: '假突破嚴格止損' },
+          { id: 103, date: '2026-11-10', accountId: 'acc_broker', symbol: 'HK50F', gross: 240, fee: 10, net: 230, note: '早盤支撐反彈' },
+          { id: 104, date: '2026-11-13', accountId: 'acc_broker', symbol: 'XAUUSD', gross: -60, fee: 5, net: -65, note: '週五尾盤震盪' },
+          { id: 105, date: '2026-11-17', accountId: 'acc_broker', symbol: 'XAUUSD', gross: 360, fee: 12, net: 348, note: '單邊趨勢波段獲利' }
         ],
         recurring: [
           { id: 301, name: 'Spotify 家庭計劃', mode: 'expense', frequency: 'monthly', accountId: 'acc_cc', amount: 108, category: '生活雜費', nextDate: '2026-12-01', autoPost: true, active: true, note: '信用卡自動扣款' },
           { id: 302, name: 'Google AI Pro', mode: 'expense', frequency: 'monthly', accountId: 'acc_cc', amount: 158, category: '生活雜費', nextDate: '2026-12-05', autoPost: true, active: true, note: '雲端與AI服務' }
+        ],
+        noteSheets: [
+          {
+            id: 'sheet_sample_1',
+            name: '迎新回贈追蹤',
+            rows: 6,
+            cols: 4,
+            colWidths: ['md', 'md', 'sm', 'md'],
+            cells: {
+              '0_0': { t: '信用卡', bg: '#dbeafe', fg: '#0f172a', fs: 'md' },
+              '0_1': { t: '簽賬目標', bg: '#dbeafe', fg: '#0f172a', fs: 'md' },
+              '0_2': { t: '進度', bg: '#dbeafe', fg: '#0f172a', fs: 'md' },
+              '0_3': { t: '截止日', bg: '#dbeafe', fg: '#0f172a', fs: 'md' },
+              '1_0': { t: '渣打 (1234)', bg: '', fg: '', fs: 'md' },
+              '1_1': { t: '$8,000', bg: '', fg: '', fs: 'md' },
+              '1_2': { t: '已達標', bg: '#dcfce7', fg: '#059669', fs: 'md' },
+              '1_3': { t: '12/31', bg: '', fg: '', fs: 'md' }
+            }
+          }
         ]
       };
+      activeSheetIdx = 0;
       saveState(); closeModal(); refreshAll();
     }
   </script>
