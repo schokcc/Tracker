@@ -183,6 +183,55 @@
 
     .hero-balance { font-size: 1.85rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -0.5px; margin: 2px 0 4px; }
 
+    /* 總淨資產卡片內：獨立總信用額度概覽 */
+    .ov-credit-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .ov-credit-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .util-badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .util-good { background: var(--profit-soft); color: var(--profit); }
+    .util-warn { background: var(--warning-soft); color: var(--warning); }
+    .util-danger { background: var(--loss-soft); color: var(--loss); }
+    .ov-credit-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+    .ov-credit-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .ov-credit-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.71rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+
     .kpi-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
     .mini-kpi { background-color: var(--bg-surface); border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px; box-shadow: var(--shadow); }
     .mini-kpi-label { font-size: 0.72rem; color: var(--text-muted); margin-bottom: 3px; }
@@ -240,7 +289,7 @@
 
     .account-card {
       background-color: var(--bg-surface); border: 1px solid var(--border);
-      border-radius: 14px; padding: 15px; margin-bottom: 12px; box-shadow: var(--shadow);
+      border-radius: 14px; padding: 14px 15px; margin-bottom: 12px; box-shadow: var(--shadow);
       transition: transform 0.15s, box-shadow 0.15s;
     }
     .account-card.broker { border-left: 4px solid var(--accent); }
@@ -264,9 +313,9 @@
       width: 28px; height: 26px; border-radius: 6px; font-weight: 800; cursor: pointer;
     }
 
-    .acc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .acc-name { font-size: 0.96rem; font-weight: 700; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .curr-pill { font-size: 0.65rem; background: var(--bg-surface-2); border: 1px solid var(--border); padding: 1px 5px; border-radius: 4px; color: var(--text-muted); font-weight: 700; }
+    .acc-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 6px; }
+    .acc-name { font-size: 0.94rem; font-weight: 700; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; min-width: 0; }
+    .curr-pill { font-size: 0.64rem; background: var(--bg-surface-2); border: 1px solid var(--border); padding: 1px 5px; border-radius: 4px; color: var(--text-muted); font-weight: 700; }
 
     .acc-tag { font-size: 0.68rem; padding: 2px 7px; border-radius: 999px; font-weight: 700; }
     .tag-broker { background: var(--accent-soft); color: var(--accent); }
@@ -274,20 +323,119 @@
     .tag-credit { background: var(--warning-soft); color: var(--warning); }
     .tag-loan { background: var(--loan-soft); color: var(--loan); }
 
-    .acc-bal { font-size: 1.4rem; font-weight: 800; font-variant-numeric: tabular-nums; }
-    .cc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
-    .cc-metric { background: var(--bg-surface-2); padding: 7px 9px; border-radius: 8px; }
-    .cc-metric span { display: block; font-size: 0.66rem; color: var(--text-muted); }
-    .cc-metric strong { font-size: 0.85rem; font-variant-numeric: tabular-nums; }
+    .acc-bal { font-size: 1.38rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.2; }
 
-    .cc-stmt-box {
-      margin-top: 10px; padding: 9px 11px; border-radius: 10px;
-      background: var(--bg-surface-2); border: 1px dashed var(--border);
-      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    /* 緊湊型信用卡卡片專用樣式 */
+    .cc-due-pill {
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--bg-surface-2);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      white-space: nowrap;
     }
-    .cc-stmt-btn {
-      background: var(--bg-surface); border: 1px solid var(--border); color: var(--text-main);
-      padding: 4px 9px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+    .cc-due-pill.due-warn {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: rgba(217, 119, 6, 0.35);
+    }
+    .cc-due-pill.due-danger {
+      background: var(--loss-soft);
+      color: var(--loss);
+      border-color: rgba(220, 38, 38, 0.35);
+    }
+    .cc-main-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+      margin-bottom: 9px;
+    }
+    .cc-sub-note {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .cc-util-wrap {
+      margin-top: 4px;
+    }
+    .cc-util-track {
+      width: 100%;
+      height: 6px;
+      background: var(--bg-surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 4px;
+    }
+    .cc-util-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .cc-util-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.69rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .cc-transit-banner {
+      margin-top: 8px;
+      padding: 6px 9px;
+      border-radius: 8px;
+      background: var(--warning-soft);
+      border: 1px solid rgba(217, 119, 6, 0.28);
+      color: var(--warning);
+      font-size: 0.71rem;
+      font-weight: 700;
+      line-height: 1.35;
+      font-variant-numeric: tabular-nums;
+    }
+    .cc-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .cc-btn-sec {
+      background: var(--bg-surface-2);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 7px 6px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cc-btn-pri {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(37, 99, 235, 0.3);
+      padding: 7px 6px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .cc-btn-pri.done {
+      background: var(--profit-soft);
+      color: var(--profit);
+      border-color: rgba(5, 150, 105, 0.25);
+      cursor: default;
     }
 
     .payoff-btn {
@@ -532,6 +680,21 @@
               <span id="ov-cc-debt" class="text-loss">信用卡欠款: -$0</span>
               <span id="ov-loan-debt" class="text-loan">貸款餘額: -$0</span>
               <span id="ov-cc-transit" class="text-warning" style="grid-column:span 2;">在途應收: +$0</span>
+            </div>
+
+            <!-- 獨立：總信用額度概覽（與真實淨資產隔離） -->
+            <div id="ov-credit-overview" class="ov-credit-box hidden">
+              <div class="ov-credit-head">
+                <span id="ov-cc-total-limit">💳 總信用額度 (折合 HKD)：HK$0.00</span>
+                <span id="ov-cc-util-badge" class="util-badge util-good">已用 0.0%</span>
+              </div>
+              <div class="ov-credit-track">
+                <div id="ov-cc-util-fill" class="ov-credit-fill" style="width:0%; background:var(--profit);"></div>
+              </div>
+              <div class="ov-credit-foot">
+                <span id="ov-cc-used-detail" class="text-profit">已用額度：HK$0.00 (0.0%)</span>
+                <span id="ov-cc-rem-detail" class="text-accent">剩餘可用：HK$0.00 (100.0%)</span>
+              </div>
             </div>
           </div>
 
@@ -2517,6 +2680,12 @@
       return stats;
     }
 
+    function getCreditUtilStyle(pct) {
+      if (pct > 70) return { badgeClass: 'util-danger', textClass: 'text-loss', colorVar: 'var(--loss)' };
+      if (pct >= 30) return { badgeClass: 'util-warn', textClass: 'text-warning', colorVar: 'var(--warning)' };
+      return { badgeClass: 'util-good', textClass: 'text-profit', colorVar: 'var(--profit)' };
+    }
+
     function refreshAll() {
       populateCategoryDropdowns();
       updateMonthAndYearOptions();
@@ -2527,13 +2696,23 @@
       updateAssistantBanner(statsMap);
 
       let bankHKD = 0, brokerHKD = 0, ccDebtHKD = 0, loanDebtHKD = 0, inTransitHKD = 0;
+      let activeCcLimitHKD = 0, activeCcUsedHKD = 0;
+
       state.accounts.forEach(a => {
         const st = statsMap[a.id];
         inTransitHKD += toHKD(st.inTransitIn, a.currency);
         if (a.type === 'bank') bankHKD += toHKD(st.settledBalance, a.currency);
         else if (a.type === 'broker') brokerHKD += toHKD(st.settledBalance, a.currency);
-        else if (a.type === 'credit' && st.settledBalance < 0) ccDebtHKD += toHKD(Math.abs(st.settledBalance), a.currency);
-        else if (a.type === 'loan' && st.settledBalance < 0) loanDebtHKD += toHKD(Math.abs(st.settledBalance), a.currency);
+        else if (a.type === 'credit') {
+          const debtHKD = st.settledBalance < 0 ? toHKD(Math.abs(st.settledBalance), a.currency) : 0;
+          ccDebtHKD += debtHKD;
+          if (!a.archived) {
+            activeCcLimitHKD += toHKD(Number(a.creditLimit) || 0, a.currency);
+            activeCcUsedHKD += debtHKD;
+          }
+        } else if (a.type === 'loan' && st.settledBalance < 0) {
+          loanDebtHKD += toHKD(Math.abs(st.settledBalance), a.currency);
+        }
       });
 
       const netWorthHKD = bankHKD + brokerHKD + inTransitHKD - ccDebtHKD - loanDebtHKD;
@@ -2582,6 +2761,34 @@
       document.getElementById('ov-cc-debt').textContent = `卡欠款: -${fmt(ccDebtHKD, 'HKD')}`;
       document.getElementById('ov-loan-debt').textContent = `貸款餘額: -${fmt(loanDebtHKD, 'HKD')}`;
       document.getElementById('ov-cc-transit').textContent = `在途應收: +${fmt(inTransitHKD, 'HKD')}`;
+
+      // 更新「總信用額度概覽」獨立區塊
+      const ccOverviewBox = document.getElementById('ov-credit-overview');
+      if (activeCcLimitHKD > 0) {
+        const activeCcRemHKD = Math.max(0, activeCcLimitHKD - activeCcUsedHKD);
+        const usedPct = (activeCcUsedHKD / activeCcLimitHKD) * 100;
+        const remPct = Math.max(0, 100 - usedPct);
+        const barPct = Math.min(100, usedPct);
+        const stStyle = getCreditUtilStyle(usedPct);
+
+        document.getElementById('ov-cc-total-limit').textContent = `💳 總信用額度 (折合 HKD)：${fmt(activeCcLimitHKD, 'HKD')}`;
+        const badgeEl = document.getElementById('ov-cc-util-badge');
+        badgeEl.textContent = `已用 ${usedPct.toFixed(1)}%`;
+        badgeEl.className = `util-badge ${stStyle.badgeClass}`;
+
+        const fillEl = document.getElementById('ov-cc-util-fill');
+        fillEl.style.width = `${barPct}%`;
+        fillEl.style.background = stStyle.colorVar;
+
+        const usedDetailEl = document.getElementById('ov-cc-used-detail');
+        usedDetailEl.textContent = `已用額度：${fmt(activeCcUsedHKD, 'HKD')} (${usedPct.toFixed(1)}%)`;
+        usedDetailEl.className = stStyle.textClass;
+
+        document.getElementById('ov-cc-rem-detail').textContent = `剩餘可用：${fmt(activeCcRemHKD, 'HKD')} (${remPct.toFixed(1)}%)`;
+        ccOverviewBox.classList.remove('hidden');
+      } else {
+        ccOverviewBox.classList.add('hidden');
+      }
 
       const pnlEl = document.getElementById('ov-net-pnl');
       pnlEl.textContent = (netPnlHKD > 0 && !privacyMode ? '+' : '') + fmt(netPnlHKD, 'HKD');
@@ -2828,57 +3035,71 @@
         if (acc.type === 'credit') {
           const currentDebt = st.settledBalance < 0 ? Math.abs(st.settledBalance) : 0;
           const surplus = st.settledBalance > 0 ? st.settledBalance : 0;
-          const availableCredit = Math.max(0, acc.creditLimit - currentDebt + surplus);
+          const limit = Number(acc.creditLimit) || 0;
+          const availableCredit = Math.max(0, limit - currentDebt + surplus);
+          const usedPct = limit > 0 ? (currentDebt / limit) * 100 : 0;
+          const barPct = Math.min(100, usedPct);
+          const utilStyle = getCreditUtilStyle(usedPct);
+
           const futureBal = st.settledBalance + st.inTransitIn;
           const futureDebt = futureBal < 0 ? Math.abs(futureBal) : 0;
 
+          // 頂層：還款倒數藥丸
           const daysLeft = getDaysUntilDueDay(acc.dueDay);
-          const dueLine = acc.dueDay
-            ? `<div style="font-size:0.71rem; color:var(--text-muted); margin-bottom:6px;">📅 每月 <strong>${acc.dueDay}</strong> 號還款 ${daysLeft !== null ? `（距今 ${daysLeft === 0 ? '今日到期' : daysLeft + ' 日'}）` : ''}</div>`
-            : '';
+          let duePillHtml = '';
+          if (acc.dueDay && !acc.archived) {
+            const pillCls = daysLeft === 0 ? 'due-danger' : (daysLeft !== null && daysLeft <= 5 ? 'due-warn' : '');
+            const dayTxt = daysLeft === 0 ? '今日到期' : (daysLeft !== null ? `剩${daysLeft}日` : '');
+            duePillHtml = `<span class="cc-due-pill ${pillCls}">${acc.dueDay}號還款${dayTxt ? ' · ' + dayTxt : ''}</span>`;
+          }
 
+          // 中層左欄（主焦點）：月結單優先，否則顯示總欠款
           const stmtRem = getCreditStatementRemaining(acc);
           const hasStmt = stmtRem !== null;
-          let stmtBoxHtml = '';
-          if (hasStmt) {
-            if (stmtRem <= 0) {
-              stmtBoxHtml = `
-                <div class="cc-stmt-box">
-                  <div style="display:flex; align-items:center; gap:6px;">
-                    <span class="settled-badge">✓ 本期結單已清</span>
-                    <span style="font-size:0.7rem; color:var(--text-muted);">原結單 ${fmt(acc.statementTotal, acc.currency)}</span>
-                  </div>
-                  <div style="display:flex; gap:5px;">
-                    <button class="cc-stmt-btn" onclick="recordCreditStatement('${acc.id}')">📝 錄入新期</button>
-                    <button class="action-link" onclick="clearCreditStatement('${acc.id}')">清除</button>
-                  </div>
-                </div>`;
-            } else {
-              stmtBoxHtml = `
-                <div class="cc-stmt-box" style="border-color:var(--warning); background:var(--warning-soft);">
-                  <div>
-                    <div style="font-size:0.68rem; color:var(--warning); font-weight:700;">本期月結單剩餘應繳</div>
-                    <strong class="text-loss" style="font-size:1rem;">${fmt(stmtRem, acc.currency)}</strong>
-                    <span style="font-size:0.68rem; color:var(--text-muted);"> / 原 ${fmt(acc.statementTotal, acc.currency)}</span>
-                  </div>
-                  <button class="cc-stmt-btn" onclick="recordCreditStatement('${acc.id}')">📝 修改結單</button>
-                </div>`;
-            }
+          let leftFocusHtml = '';
+          if (hasStmt && stmtRem > 0) {
+            leftFocusHtml = `
+              <div>
+                <div style="font-size:0.7rem; color:var(--warning); font-weight:700;">本期結單應繳</div>
+                <div class="acc-bal text-loss">${fmt(stmtRem, acc.currency)}</div>
+                <div class="cc-sub-note"><span>總欠款 ${fmt(currentDebt, acc.currency)}</span></div>
+              </div>`;
           } else {
-            stmtBoxHtml = `
-              <div class="cc-stmt-box">
-                <span style="font-size:0.72rem; color:var(--text-muted);">收到銀行月結單時按此錨定應繳金額</span>
-                <button class="cc-stmt-btn" onclick="recordCreditStatement('${acc.id}')">📝 錄入本期結單</button>
+            const clearedBadge = hasStmt && stmtRem <= 0
+              ? `<span class="settled-badge" style="font-size:0.62rem;">✓ 本期已清</span><button class="action-link" style="font-size:0.66rem;" onclick="clearCreditStatement('${acc.id}')">清除</button>`
+              : '';
+            leftFocusHtml = `
+              <div>
+                <div style="font-size:0.7rem; color:var(--text-muted); display:flex; align-items:center; gap:5px;">
+                  <span>目前總欠款</span>${clearedBadge}
+                </div>
+                <div class="acc-bal ${currentDebt > 0 ? 'text-loss' : 'text-profit'}">${fmt(currentDebt, acc.currency)}</div>
               </div>`;
           }
 
-          let payoffBtnHtml = '';
+          // 動態條件橫幅：僅在有 In-Transit 退款時出現
+          const transitBannerHtml = st.inTransitIn > 0 ? `
+            <div class="cc-transit-banner">
+              ⏳ 在途退款 +${fmt(st.inTransitIn, acc.currency)}（${futureDebt > 0 ? '入賬後預計欠款 ' + fmt(futureDebt, acc.currency) : '入賬後無欠款'}）
+            </div>` : '';
+
+          // 底層：50% / 50% 雙按鈕操作列
+          let actionsRowHtml = '';
           if (!acc.archived) {
+            const stmtBtnLabel = hasStmt ? '📝 修改結單' : '📝 錄入結單';
+            let rightBtnHtml = '';
             if (hasStmt && stmtRem > 0) {
-              payoffBtnHtml = `<button class="payoff-btn" onclick="quickPayOffCredit('${acc.id}', ${stmtRem}, true)">💳 一鍵還清本期結單 (${fmt(stmtRem, acc.currency)})</button>`;
+              rightBtnHtml = `<button class="cc-btn-pri" onclick="quickPayOffCredit('${acc.id}', ${stmtRem}, true)">💳 一鍵還清 ${fmt(stmtRem, acc.currency)}</button>`;
             } else if (!hasStmt && currentDebt > 0) {
-              payoffBtnHtml = `<button class="payoff-btn" onclick="quickPayOffCredit('${acc.id}', ${currentDebt}, false)">💳 一鍵還清目前總欠款 (${fmt(currentDebt, acc.currency)})</button>`;
+              rightBtnHtml = `<button class="cc-btn-pri" onclick="quickPayOffCredit('${acc.id}', ${currentDebt}, false)">💳 一鍵還清 ${fmt(currentDebt, acc.currency)}</button>`;
+            } else {
+              rightBtnHtml = `<button class="cc-btn-pri done" disabled>✓ 無需找數</button>`;
             }
+            actionsRowHtml = `
+              <div class="cc-actions-row">
+                <button class="cc-btn-sec" onclick="recordCreditStatement('${acc.id}')">${stmtBtnLabel}</button>
+                ${rightBtnHtml}
+              </div>`;
           }
 
           return `
@@ -2886,25 +3107,29 @@
               ${sortHeader}
               <div class="acc-top">
                 <div class="acc-name">${displayName} <span class="curr-pill">${acc.currency}</span></div>
-                <div style="display:flex; align-items:center; gap:7px;"><button class="action-link" onclick="editAccount('${acc.id}')">編輯</button>${archBtn}</div>
-              </div>
-              ${dueLine}
-              <div style="display:flex; justify-content:space-between; align-items:baseline;">
-                <div><div style="font-size:0.7rem; color:var(--text-muted);">目前總欠款 (含未出單)</div><div class="acc-bal ${currentDebt > 0 ? 'text-loss' : 'text-profit'}">${fmt(currentDebt, acc.currency)}</div></div>
-                <div style="text-align:right;"><div style="font-size:0.7rem; color:var(--text-muted);">目前可用額度</div><div style="font-size:1.05rem; font-weight:800; color:var(--accent);">${fmt(availableCredit, acc.currency)}</div></div>
-              </div>
-              ${!acc.archived ? stmtBoxHtml : ''}
-              <div class="cc-grid">
-                <div class="cc-metric"><span>信用總額度</span><strong>${fmt(acc.creditLimit, acc.currency)}</strong></div>
-                <div class="cc-metric"><span>處理中退款 (In-Transit)</span><strong class="text-warning">+${fmt(st.inTransitIn, acc.currency)}</strong></div>
-                <div class="cc-metric" style="grid-column:span 2;">
-                  <span>未來預計結餘 (計入 In-Transit 後)</span>
-                  <strong class="${futureDebt > 0 ? 'text-loss' : 'text-profit'}">
-                    ${futureDebt > 0 ? '預計欠款 ' + fmt(futureDebt, acc.currency) : '無欠款 (溢繳 ' + fmt(Math.max(0, futureBal), acc.currency) + ')'}
-                  </strong>
+                <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+                  ${duePillHtml}
+                  <button class="action-link" onclick="editAccount('${acc.id}')">編輯</button>${archBtn}
                 </div>
               </div>
-              ${payoffBtnHtml}
+              <div class="cc-main-row">
+                ${leftFocusHtml}
+                <div style="text-align:right;">
+                  <div style="font-size:0.7rem; color:var(--text-muted);">可用額度</div>
+                  <div style="font-size:1.02rem; font-weight:800; color:var(--accent); font-variant-numeric:tabular-nums;">${fmt(availableCredit, acc.currency)}</div>
+                </div>
+              </div>
+              <div class="cc-util-wrap">
+                <div class="cc-util-track">
+                  <div class="cc-util-fill" style="width:${barPct}%; background:${utilStyle.colorVar};"></div>
+                </div>
+                <div class="cc-util-meta">
+                  <span class="${utilStyle.textClass}">已用 ${usedPct.toFixed(1)}%</span>
+                  <span>總額度 ${fmt(limit, acc.currency)}</span>
+                </div>
+              </div>
+              ${transitBannerHtml}
+              ${actionsRowHtml}
             </div>`;
         } else if (acc.type === 'loan') {
           const loanDebt = st.settledBalance < 0 ? Math.abs(st.settledBalance) : 0;
